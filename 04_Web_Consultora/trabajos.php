@@ -17,7 +17,7 @@ require 'inc/cabecera.php';
     <ul>
       <li>Sitio con las yerbas y sus precios al público y por mayor.</li>
       <li>Los productos se guardan en una base de datos MySQL: la empresa cambia un precio y se actualiza la página.</li>
-      <li>Cuentas de clientes guardadas en MySQL: quien inicia sesión ve el precio por mayor.</li>
+      <li>Cuentas de clientes guardadas en MySQL: con la sesión iniciada, el pedido por WhatsApp ya lleva sus datos.</li>
       <li>Panel para el dueño: cambia precios, stock y yerbas sin tocar código.</li>
       <li>Cada yerba tiene un botón para pedirla por WhatsApp con el mensaje ya escrito.</li>
       <li>Diseño adaptado al celular y botón fijo de atención al cliente.</li>

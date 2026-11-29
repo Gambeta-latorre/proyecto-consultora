@@ -39,7 +39,7 @@ require 'inc/cabecera.php';
 ?>
 <div class="pagina angosta">
   <h1>Crear cuenta</h1>
-  <p>Registrate para ver el precio por mayor de cada yerba.</p>
+  <p>Con tu cuenta, tus pedidos por WhatsApp ya llevan tu nombre y tu email.</p>
   <?php if ($error): ?><p class="aviso error"><?= h($error) ?></p><?php endif; ?>
   <form method="post" class="formulario">
     <label>Nombre o comercio <input name="nombre" value="<?= h($nombre) ?>" required></label>
