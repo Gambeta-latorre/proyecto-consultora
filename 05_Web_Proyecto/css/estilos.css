@@ -55,6 +55,18 @@ nav a.activa { color: var(--verde); text-decoration: underline; text-underline-o
 .aviso.ok { background: #e8f6ec; border-color: #9ad3a9; }
 .aviso.error { background: #fdecee; border-color: #f3a1ab; }
 .hola { color: var(--gris); font-size: .9rem; }
+.formulario .casilla { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+.formulario .casilla input { width: auto; }
+.sin-stock { color: #9b1c2c; font-weight: 700; }
+
+/* ---- Panel de administración ---- */
+.tabla { overflow-x: auto; margin: 10px 0 24px; }
+.tabla table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.tabla th, .tabla td { border-bottom: 1px solid var(--linea); padding: 6px; text-align: left; vertical-align: middle; }
+.tabla th { background: var(--suave); }
+.tabla input { width: 100%; padding: 6px; border: 1px solid #b8c6bd; border-radius: 4px; font: inherit; }
+.tabla input.corto { width: 90px; }
+.boton.rojo { background: #9b1c2c; }
 
 /* ---- Pie y botón de WhatsApp ---- */
 .pie { background: var(--oscuro); color: #d6e3db; margin-top: 40px; padding: 30px 0 16px; }

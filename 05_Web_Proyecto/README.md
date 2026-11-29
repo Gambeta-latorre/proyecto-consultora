@@ -5,6 +5,8 @@ Los clientes pueden **crear una cuenta e iniciar sesión**: los usuarios se guar
 
 Usuario de prueba: `demo@ashab.com` · contraseña `ashab123`.
 
+**Administrador:** el dueño se registra con `juancruzceresani@gmail.com` (constante `ADMIN_EMAIL` en `inc/config.php`) y su cuenta queda con rol `admin`. Al iniciar sesión entra a `admin.php`, donde modifica precios, stock, textos y visibilidad de cada yerba, agrega o borra yerbas y ve o borra usuarios.
+
 ## Archivos
 | Archivo | Para qué sirve |
 |---|---|
@@ -12,10 +14,11 @@ Usuario de prueba: `demo@ashab.com` · contraseña `ashab123`.
 | `productos.php` | Catálogo completo con precio al público, precio por mayor y botón de WhatsApp |
 | `contacto.php` | WhatsApp, horario y email |
 | `registro.php`, `login.php`, `salir.php` | Crear cuenta, iniciar sesión y cerrar sesión (tabla `usuarios`) |
+| `admin.php` | Panel del administrador: yerbas, stock y usuarios |
 | `inc/config.php` | Abre la sesión, datos del negocio y funciones `h()`, `pesos()`, `whatsapp()` y `usuario_actual()` |
 | `inc/conexion.php` | Conexión PDO a MySQL |
 | `inc/cabecera.php`, `inc/pie.php` | Se repiten en todas las páginas |
-| `database.sql` | Crea la base `ashab`, las tablas `productos` (4 yerbas) y `usuarios` (con el usuario de prueba) |
+| `database.sql` | Crea la base `ashab`, las tablas `productos` (4 yerbas con stock) y `usuarios` (con rol, y el usuario de prueba) |
 | `api/index.php`, `inc/vercel.php`, `vercel.json` | Solo para el sitio publicado en Vercel |
 
 ## Correrlo en XAMPP

@@ -5,6 +5,7 @@ session_start(); // abre la sesión: así el sitio recuerda quién inició sesi�
 const MARCA    = 'ASHAB';
 const WHATSAPP = '5491133486017'; // número de atención al cliente (sin + ni espacios)
 const EMAIL    = 'juancruzceresani@gmail.com';
+const ADMIN_EMAIL = 'juancruzceresani@gmail.com'; // quien se registre con este email queda como administrador
 
 // Escapa el texto antes de mostrarlo en la página (evita que se inyecte HTML).
 function h($texto) {
@@ -26,4 +27,10 @@ function whatsapp($texto = '') {
 // Devuelve el usuario que inició sesión (id, nombre y email) o null si nadie inició sesión.
 function usuario_actual() {
     return $_SESSION['usuario'] ?? null;
+}
+
+// true si el usuario que inició sesión es el administrador (el dueño de ASHAB).
+function es_admin() {
+    $yo = usuario_actual();
+    return $yo && ($yo['rol'] ?? '') === 'admin';
 }
