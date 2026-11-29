@@ -25,6 +25,7 @@ $yo = usuario_actual();
         <a href="<?= $archivo ?>" class="<?= $nombre === $activa ? 'activa' : '' ?>"><?= $nombre ?></a>
       <?php endforeach; ?>
       <?php if ($yo): ?>
+        <?php if (es_admin()): ?><a href="admin.php" class="<?= $activa === 'Administrar' ? 'activa' : '' ?>">Administrar</a><?php endif; ?>
         <span class="hola">Hola, <?= h($yo['nombre']) ?></span>
         <a href="salir.php">Salir</a>
       <?php else: ?>

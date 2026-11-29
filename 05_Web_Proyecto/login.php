@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email      = trim($_POST['email'] ?? '');
     $contrasena = $_POST['contrasena'] ?? '';
 
-    $consulta = $db->prepare('SELECT id, nombre, email, contrasena FROM usuarios WHERE email = ?');
+    $consulta = $db->prepare('SELECT id, nombre, email, contrasena, rol FROM usuarios WHERE email = ?');
     $consulta->execute([$email]);
     $usuario = $consulta->fetch();                  // la fila del usuario, o false si no existe
 
@@ -20,8 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'Email o contraseña incorrectos.';
     } else {
         session_regenerate_id(true);                // nuevo id de sesión: evita que alguien use uno robado
-        $_SESSION['usuario'] = ['id' => $usuario['id'], 'nombre' => $usuario['nombre'], 'email' => $usuario['email']];
-        header('Location: productos.php');
+        $_SESSION['usuario'] = ['id' => $usuario['id'], 'nombre' => $usuario['nombre'], 'email' => $usuario['email'], 'rol' => $usuario['rol']];
+        header('Location: ' . ($usuario['rol'] === 'admin' ? 'admin.php' : 'productos.php')); // el admin va a su panel
         exit;
     }
 }

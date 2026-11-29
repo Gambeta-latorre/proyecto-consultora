@@ -21,9 +21,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {          // el formulario se envió
     elseif ($contrasena !== $confirmar)                        $error = 'Las contraseñas no coinciden.';
     else {
         try {
+            // Si se registra con el email del dueño, la cuenta queda como administrador
+            $rol = strtolower($email) === ADMIN_EMAIL ? 'admin' : 'cliente';
             // Consulta preparada: los datos van aparte (con ?) y no se pueden mezclar con el SQL
-            $consulta = $db->prepare('INSERT INTO usuarios (nombre, email, contrasena, fecha_registro) VALUES (?, ?, ?, NOW())');
-            $consulta->execute([$nombre, $email, password_hash($contrasena, PASSWORD_DEFAULT)]);
+            $consulta = $db->prepare('INSERT INTO usuarios (nombre, email, contrasena, rol, fecha_registro) VALUES (?, ?, ?, ?, NOW())');
+            $consulta->execute([$nombre, $email, password_hash($contrasena, PASSWORD_DEFAULT), $rol]);
             header('Location: login.php?registrado=1');  // cuenta creada: va al inicio de sesión
             exit;
         } catch (PDOException $e) {

@@ -25,7 +25,12 @@ require 'inc/cabecera.php';
     <p><small><?= h($p['presentacion']) ?></small></p>
     <p class="precio">Al público: <?= pesos($p['precio_publico']) ?></p>
     <?php if ($yo): ?><p class="precio">Por mayor: <?= pesos($p['precio_mayorista_kg']) ?> / kg</p><?php endif; ?>
-    <a class="boton chico" href="<?= whatsapp($mensaje) ?>">Pedir por WhatsApp</a>
+    <?php if ($p['stock'] > 0): ?>
+      <p><small>Stock: <?= (int)$p['stock'] ?> cajas</small></p>
+      <a class="boton chico" href="<?= whatsapp($mensaje) ?>">Pedir por WhatsApp</a>
+    <?php else: ?>
+      <p class="sin-stock">Sin stock por ahora</p>
+    <?php endif; ?>
   </article>
 <?php endforeach; ?>
 </div>

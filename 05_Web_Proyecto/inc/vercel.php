@@ -18,12 +18,13 @@ if (!$db->query("SELECT to_regclass('ashab_web.productos')")->fetchColumn()) {
     $db->exec("CREATE TABLE productos (
         id SERIAL PRIMARY KEY, nombre VARCHAR(80) NOT NULL, descripcion VARCHAR(200) NOT NULL,
         presentacion VARCHAR(60) NOT NULL, precio_publico DECIMAL(10,2) NOT NULL,
-        precio_mayorista_kg DECIMAL(10,2) NOT NULL, activo SMALLINT NOT NULL DEFAULT 1)");
+        precio_mayorista_kg DECIMAL(10,2) NOT NULL, stock INT NOT NULL DEFAULT 0, activo SMALLINT NOT NULL DEFAULT 1)");
     $sql = file_get_contents(__DIR__ . '/../database.sql');
     $inicio = strpos($sql, 'INSERT INTO productos');
     $db->exec(substr($sql, $inicio, strpos($sql, ';', $inicio) - $inicio + 1));
 }
 if (!$db->query("SELECT to_regclass('ashab_web.usuarios')")->fetchColumn()) {
     $db->exec("CREATE TABLE usuarios (id SERIAL PRIMARY KEY, nombre VARCHAR(100) NOT NULL,
-        email VARCHAR(150) NOT NULL UNIQUE, contrasena VARCHAR(255) NOT NULL, fecha_registro TIMESTAMP NOT NULL)");
+        email VARCHAR(150) NOT NULL UNIQUE, contrasena VARCHAR(255) NOT NULL,
+        rol VARCHAR(10) NOT NULL DEFAULT 'cliente' CHECK (rol IN ('cliente','admin')), fecha_registro TIMESTAMP NOT NULL)");
 }
