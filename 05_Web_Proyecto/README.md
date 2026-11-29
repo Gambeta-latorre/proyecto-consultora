@@ -1,7 +1,7 @@
 # ASHAB · sitio web (HTML + CSS + PHP + MySQL)
 
 Yerba mate argentina. Muestra las yerbas y sus precios (leídos de la base MySQL) y cada yerba tiene un botón para **pedirla por WhatsApp** con el mensaje ya escrito.
-Los clientes pueden **crear una cuenta e iniciar sesión**: los usuarios se guardan en MySQL (tabla `usuarios`, contraseña encriptada) y quien inicia sesión ve el **precio por mayor**. Sin JavaScript.
+Los clientes pueden **crear una cuenta e iniciar sesión**: los usuarios se guardan en MySQL (tabla `usuarios`, contraseña encriptada) y, con la sesión iniciada, el mensaje de WhatsApp ya lleva su nombre y su email. El precio al público y el precio por mayor los ve todo el mundo. Sin JavaScript.
 
 Usuario de prueba: `demo@ashab.com` · contraseña `ashab123`.
 

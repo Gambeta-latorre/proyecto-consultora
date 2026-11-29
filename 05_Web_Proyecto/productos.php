@@ -11,8 +11,7 @@ $productos = $db->query('SELECT * FROM productos WHERE activo = 1 ORDER BY id')-
 require 'inc/cabecera.php';
 ?>
 <h1 style="margin-top:1em">Productos</h1>
-<p>Precio al público por paquete. Tocá el botón de la yerba que te interesa y mandanos el mensaje.</p>
-<?php if (!$yo): ?><p class="aviso"><a href="login.php">Ingresá</a> o <a href="registro.php">creá una cuenta</a> para ver el precio por mayor.</p><?php endif; ?>
+<p>Precio al público por paquete y precio por mayor por kilo. Tocá el botón de la yerba que te interesa y mandanos el mensaje.</p>
 <div class="grilla">
 <?php foreach ($productos as $p): ?>
   <?php
@@ -24,7 +23,7 @@ require 'inc/cabecera.php';
     <p><?= h($p['descripcion']) ?></p>
     <p><small><?= h($p['presentacion']) ?></small></p>
     <p class="precio">Al público: <?= pesos($p['precio_publico']) ?></p>
-    <?php if ($yo): ?><p class="precio">Por mayor: <?= pesos($p['precio_mayorista_kg']) ?> / kg</p><?php endif; ?>
+    <p class="precio">Por mayor: <?= pesos($p['precio_mayorista_kg']) ?> / kg</p>
     <?php if ($p['stock'] > 0): ?>
       <p><small>Stock: <?= (int)$p['stock'] ?> cajas</small></p>
       <a class="boton chico" href="<?= whatsapp($mensaje) ?>">Pedir por WhatsApp</a>
