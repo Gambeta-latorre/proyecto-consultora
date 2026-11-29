@@ -68,7 +68,7 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
   <p style="margin:8px 0 0">Los comentarios verdes están solo en esta carpeta: el código del repositorio no cambia. Los números de línea son los reales de cada archivo.</p>
 </div>
 <h2 style="margin:0">Índice</h2>
-<nav class="indice"><ul><li><a href='#s1'>1. Base de datos: database.sql</a></li><li><a href='#s2'>2. Conexión a MySQL: inc/conexion.php</a></li><li><a href='#s3'>3. Funciones comunes: inc/config.php</a></li><li><a href='#s4'>4. Página de inicio: index.php</a></li><li><a href='#s5'>5. Catálogo: productos.php</a></li><li><a href='#s6'>6. Contacto: contacto.php</a></li><li><a href='#s7'>7. Cabecera y pie: inc/cabecera.php e inc/pie.php</a></li><li><a href='#s8'>8. Estilos: css/estilos.css</a></li><li><a href='#s9'>9. Registro: registro.php</a></li><li><a href='#s10'>10. Inicio de sesión: login.php y salir.php</a></li><li><a href='#s11'>11. Panel de administración: admin.php</a></li><li><a href='#s12'>12. Archivos de Vercel: api/index.php e inc/vercel.php</a></li><li><a href='#s13'>13. Web de Berasoft</a></li></ul></nav>
+<nav class="indice"><ul><li><a href='#s1'>1. Base de datos: database.sql</a></li><li><a href='#s2'>2. Conexión a MySQL: inc/conexion.php</a></li><li><a href='#s3'>3. Funciones comunes: inc/config.php</a></li><li><a href='#s4'>4. Página de inicio: index.php</a></li><li><a href='#s5'>5. Catálogo: productos.php</a></li><li><a href='#s6'>6. Contacto: contacto.php</a></li><li><a href='#s7'>7. Cabecera y pie: inc/cabecera.php e inc/pie.php</a></li><li><a href='#s8'>8. Estilos: css/estilos.css</a></li><li><a href='#s9'>9. Registro: registro.php</a></li><li><a href='#s10'>10. Inicio de sesión: login.php y salir.php</a></li><li><a href='#s11'>11. Panel de administración: admin.php</a></li><li><a href='#s12'>12. Web de Berasoft</a></li></ul></nav>
 <div class='parte'><span>Parte 1</span>Sitio de ASHAB</div>
 <h1 id='s1'>1. Base de datos: database.sql</h1><article class='archivo' id='a1'><h2><span class='carpeta'>05_Web_Proyecto/</span>database.sql</h2><p class='resumen'><b>Qué hace:</b> Crea la base ashab con dos tablas: productos (las 4 yerbas con su stock) y usuarios (las cuentas, con rol cliente o admin).</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  -- ASHAB · base de datos para MySQL (XAMPP).
 <span class='ln'>  2</span>  -- Cómo usarla: en phpMyAdmin, pestaña "Importar", elegir este archivo.
@@ -178,63 +178,49 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <h1 id='s2'>2. Conexión a MySQL: inc/conexion.php</h1><article class='archivo' id='a2'><h2><span class='carpeta'>05_Web_Proyecto/</span>inc/conexion.php</h2><p class='resumen'><b>Qué hace:</b> Se conecta a MySQL con PDO. Si MySQL está apagado, muestra un aviso claro en vez del error técnico.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
 <span class='ln'>  2</span>  // Conexión a la base de datos MySQL con PDO.
 <span class='ln'>  3</span>  // En XAMPP alcanzan los valores por defecto: servidor localhost, usuario root, sin contraseña.
-<span class='ln'>  4</span>  // (Solo en el sitio publicado en Vercel llega DATABASE_URL y se usa inc/vercel.php.)
-<span class='cm'>     // getenv lee una variable de entorno. DATABASE_URL solo existe en Vercel;</span>
-<span class='cm'>     // en XAMPP la condición es falsa y se sigue de largo hasta la conexión a MySQL.</span>
-<span class='ln'>  5</span>  if (getenv('DATABASE_URL')) {
-<span class='cm'>         // __DIR__ = carpeta de este archivo. En Vercel se usa la conexión a PostgreSQL.</span>
-<span class='ln'>  6</span>      require __DIR__ . '/vercel.php';
-<span class='cm'>         // "return" en un archivo incluido corta acá: no se ejecuta la parte de MySQL.</span>
-<span class='ln'>  7</span>      return;
-<span class='ln'>  8</span>  }
-<span class='ln'>  9</span>  
+<span class='ln'>  4</span>  
 <span class='cm'>     // Datos de conexión de XAMPP: MySQL está en la misma computadora (localhost).</span>
-<span class='ln'> 10</span>  $servidor = 'localhost';
+<span class='ln'>  5</span>  $servidor = 'localhost';
 <span class='cm'>     // Nombre de la base creada por database.sql.</span>
-<span class='ln'> 11</span>  $base     = 'ashab';
+<span class='ln'>  6</span>  $base     = 'ashab';
 <span class='cm'>     // Usuario por defecto de XAMPP.</span>
-<span class='ln'> 12</span>  $usuario  = 'root';
+<span class='ln'>  7</span>  $usuario  = 'root';
 <span class='cm'>     // Contraseña vacía (así viene XAMPP). Si la compu tiene clave, se escribe acá.</span>
-<span class='ln'> 13</span>  $clave    = '';
-<span class='ln'> 14</span>  
+<span class='ln'>  8</span>  $clave    = '';
+<span class='ln'>  9</span>  
 <span class='cm'>     // try: intenta conectarse. Si algo falla, salta al catch en vez de mostrar el error técnico.</span>
-<span class='ln'> 15</span>  try {
+<span class='ln'> 10</span>  try {
 <span class='cm'>         // PDO = clase de PHP para bases de datos. El primer texto es el DSN:</span>
 <span class='cm'>         // motor (mysql), servidor, base y juego de caracteres. Después, usuario y clave.</span>
 <span class='cm'>         // $db queda disponible en todas las páginas que hacen require de este archivo.</span>
-<span class='ln'> 16</span>      $db = new PDO("mysql:host=$servidor;dbname=$base;charset=utf8mb4", $usuario, $clave);
+<span class='ln'> 11</span>      $db = new PDO("mysql:host=$servidor;dbname=$base;charset=utf8mb4", $usuario, $clave);
 <span class='cm'>         // Si una consulta SQL tiene un error, PHP lanza una excepción (no falla en silencio).</span>
-<span class='ln'> 17</span>      $db-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);       // si una consulta falla, avisa
+<span class='ln'> 12</span>      $db-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);       // si una consulta falla, avisa
 <span class='cm'>         // Cada fila vuelve como array con el nombre de la columna: $p['nombre'].</span>
-<span class='ln'> 18</span>      $db-&gt;setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);  // filas como arrays con nombre
+<span class='ln'> 13</span>      $db-&gt;setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);  // filas como arrays con nombre
 <span class='cm'>     // Si no pudo conectarse (MySQL apagado o base sin importar) se ejecuta este bloque.</span>
-<span class='ln'> 19</span>  } catch (PDOException $e) {
+<span class='ln'> 14</span>  } catch (PDOException $e) {
 <span class='cm'>         // Le avisa al navegador que hubo un error del servidor (código 500).</span>
-<span class='ln'> 20</span>      http_response_code(500);
+<span class='ln'> 15</span>      http_response_code(500);
 <span class='cm'>         // exit muestra el mensaje y corta la página, sin mostrar datos internos del servidor.</span>
-<span class='ln'> 21</span>      exit('No se pudo conectar con la base de datos. Revisá que MySQL esté encendido en XAMPP y que la base "ashab" esté importada.');
-<span class='ln'> 22</span>  }</pre><h3 class='t-sin'>2 · Para decir en voz alta <small>(mismo código, sin comentarios: explicá cada línea y verificá arriba)</small></h3><pre class='sin'><span class='ln'>  1</span>  &lt;?php
+<span class='ln'> 16</span>      exit('No se pudo conectar con la base de datos. Revisá que MySQL esté encendido en XAMPP y que la base "ashab" esté importada.');
+<span class='ln'> 17</span>  }</pre><h3 class='t-sin'>2 · Para decir en voz alta <small>(mismo código, sin comentarios: explicá cada línea y verificá arriba)</small></h3><pre class='sin'><span class='ln'>  1</span>  &lt;?php
 <span class='ln'>  2</span>  // Conexión a la base de datos MySQL con PDO.
 <span class='ln'>  3</span>  // En XAMPP alcanzan los valores por defecto: servidor localhost, usuario root, sin contraseña.
-<span class='ln'>  4</span>  // (Solo en el sitio publicado en Vercel llega DATABASE_URL y se usa inc/vercel.php.)
-<span class='ln'>  5</span>  if (getenv('DATABASE_URL')) {
-<span class='ln'>  6</span>      require __DIR__ . '/vercel.php';
-<span class='ln'>  7</span>      return;
-<span class='ln'>  8</span>  }
+<span class='ln'>  4</span>  
+<span class='ln'>  5</span>  $servidor = 'localhost';
+<span class='ln'>  6</span>  $base     = 'ashab';
+<span class='ln'>  7</span>  $usuario  = 'root';
+<span class='ln'>  8</span>  $clave    = '';
 <span class='ln'>  9</span>  
-<span class='ln'> 10</span>  $servidor = 'localhost';
-<span class='ln'> 11</span>  $base     = 'ashab';
-<span class='ln'> 12</span>  $usuario  = 'root';
-<span class='ln'> 13</span>  $clave    = '';
-<span class='ln'> 14</span>  
-<span class='ln'> 15</span>  try {
-<span class='ln'> 16</span>      $db = new PDO("mysql:host=$servidor;dbname=$base;charset=utf8mb4", $usuario, $clave);
-<span class='ln'> 17</span>      $db-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);       // si una consulta falla, avisa
-<span class='ln'> 18</span>      $db-&gt;setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);  // filas como arrays con nombre
-<span class='ln'> 19</span>  } catch (PDOException $e) {
-<span class='ln'> 20</span>      http_response_code(500);
-<span class='ln'> 21</span>      exit('No se pudo conectar con la base de datos. Revisá que MySQL esté encendido en XAMPP y que la base "ashab" esté importada.');
-<span class='ln'> 22</span>  }</pre></article>
+<span class='ln'> 10</span>  try {
+<span class='ln'> 11</span>      $db = new PDO("mysql:host=$servidor;dbname=$base;charset=utf8mb4", $usuario, $clave);
+<span class='ln'> 12</span>      $db-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);       // si una consulta falla, avisa
+<span class='ln'> 13</span>      $db-&gt;setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);  // filas como arrays con nombre
+<span class='ln'> 14</span>  } catch (PDOException $e) {
+<span class='ln'> 15</span>      http_response_code(500);
+<span class='ln'> 16</span>      exit('No se pudo conectar con la base de datos. Revisá que MySQL esté encendido en XAMPP y que la base "ashab" esté importada.');
+<span class='ln'> 17</span>  }</pre></article>
 <h1 id='s3'>3. Funciones comunes: inc/config.php</h1><article class='archivo' id='a3'><h2><span class='carpeta'>05_Web_Proyecto/</span>inc/config.php</h2><p class='resumen'><b>Qué hace:</b> Abre la sesión y tiene los datos del negocio (incluido el email del admin) y las funciones que usan todas las páginas: h(), pesos(), whatsapp(), usuario_actual() y es_admin().</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
 <span class='ln'>  2</span>  // Datos del negocio y funciones chicas que usan todas las páginas.
 <span class='cm'>     // session_start abre la sesión. PHP le da al navegador una cookie con un id y guarda en el servidor</span>
@@ -913,8 +899,8 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <span class='ln'> 31</span>          } catch (PDOException $e) {
 <span class='ln'> 32</span>              // Código 23000 = se repitió un valor UNIQUE: ese email ya está registrado
 <span class='cm'>                 // 23000 es el código de error de MySQL cuando se repite un valor UNIQUE (el email).</span>
-<span class='cm'>                 // 23505 es el mismo error en PostgreSQL (Vercel). Si es otro error, se relanza con throw.</span>
-<span class='ln'> 33</span>              if ($e-&gt;getCode() == 23000 || $e-&gt;getCode() == 23505) $error = 'Ya existe una cuenta con ese email.';
+<span class='cm'>                 // Si es otro error, se relanza con throw.</span>
+<span class='ln'> 33</span>              if ($e-&gt;getCode() == 23000) $error = 'Ya existe una cuenta con ese email.';
 <span class='ln'> 34</span>              else throw $e;
 <span class='ln'> 35</span>          }
 <span class='ln'> 36</span>      }
@@ -970,7 +956,7 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <span class='ln'> 30</span>              exit;
 <span class='ln'> 31</span>          } catch (PDOException $e) {
 <span class='ln'> 32</span>              // Código 23000 = se repitió un valor UNIQUE: ese email ya está registrado
-<span class='ln'> 33</span>              if ($e-&gt;getCode() == 23000 || $e-&gt;getCode() == 23505) $error = 'Ya existe una cuenta con ese email.';
+<span class='ln'> 33</span>              if ($e-&gt;getCode() == 23000) $error = 'Ya existe una cuenta con ese email.';
 <span class='ln'> 34</span>              else throw $e;
 <span class='ln'> 35</span>          }
 <span class='ln'> 36</span>      }
@@ -1342,125 +1328,8 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <span class='ln'>111</span>    &lt;/div&gt;
 <span class='ln'>112</span>  &lt;/div&gt;
 <span class='ln'>113</span>  &lt;?php require 'inc/pie.php'; ?&gt;</pre></article>
-<h1 id='s12'>12. Archivos de Vercel: api/index.php e inc/vercel.php</h1><p class='aviso'>Solo se usan en el sitio publicado. En XAMPP, Apache ejecuta cada página directamente.</p><article class='archivo' id='a14'><h2><span class='carpeta'>05_Web_Proyecto/</span>api/index.php</h2><p class='resumen'><b>Qué hace:</b> Solo para Vercel: recibe todas las direcciones y abre únicamente las páginas permitidas.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
-<span class='ln'>  2</span>  // SOLO para Vercel: todas las direcciones llegan a este archivo y acá se carga la página pedida.
-<span class='ln'>  3</span>  // En XAMPP no se usa (Apache ejecuta cada .php directamente).
-<span class='cm'>     // Toma la dirección pedida (ej. /productos.php) y le saca las barras: queda "productos.php".</span>
-<span class='ln'>  4</span>  $ruta = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
-<span class='cm'>     // Si se pidió la raíz del sitio, se muestra el inicio.</span>
-<span class='ln'>  5</span>  if ($ruta === '') $ruta = 'index.php';
-<span class='ln'>  6</span>  
-<span class='ln'>  7</span>  // Archivos de diseño (css e imágenes)
-<span class='cm'>     // Tipo de archivo que se informa al navegador según la extensión.</span>
-<span class='ln'>  8</span>  $tipos = ['css' =&gt; 'text/css', 'svg' =&gt; 'image/svg+xml', 'png' =&gt; 'image/png', 'jpg' =&gt; 'image/jpeg'];
-<span class='cm'>     // Si se pide un archivo de css o img y existe, se envía tal cual.</span>
-<span class='ln'>  9</span>  if (preg_match('#^(css|img)/[\w.-]+$#', $ruta) &amp;&amp; is_file(__DIR__ . "/../$ruta")) {
-<span class='ln'> 10</span>      header('Content-Type: ' . $tipos[pathinfo($ruta, PATHINFO_EXTENSION)]);
-<span class='ln'> 11</span>      readfile(__DIR__ . "/../$ruta");
-<span class='ln'> 12</span>      exit;
-<span class='ln'> 13</span>  }
-<span class='ln'> 14</span>  
-<span class='ln'> 15</span>  // Páginas permitidas (lista blanca: nadie puede pedir inc/conexion.php ni otros archivos internos)
-<span class='cm'>     // Lista blanca: solo estas páginas se pueden abrir. inc/conexion.php, por ejemplo, da 404.</span>
-<span class='ln'> 16</span>  $paginas = ['index.php', 'productos.php', 'contacto.php', 'registro.php', 'login.php', 'salir.php', 'admin.php'];
-<span class='cm'>     // in_array busca la ruta en la lista; si no está, responde 404.</span>
-<span class='ln'> 17</span>  if (!in_array($ruta, $paginas)) {
-<span class='ln'> 18</span>      http_response_code(404);
-<span class='ln'> 19</span>      exit('Página no encontrada');
-<span class='ln'> 20</span>  }
-<span class='cm'>     // Se ubica en la carpeta del sitio para que funcionen los require, y carga la página.</span>
-<span class='ln'> 21</span>  chdir(__DIR__ . '/..');
-<span class='ln'> 22</span>  require $ruta;</pre><h3 class='t-sin'>2 · Para decir en voz alta <small>(mismo código, sin comentarios: explicá cada línea y verificá arriba)</small></h3><pre class='sin'><span class='ln'>  1</span>  &lt;?php
-<span class='ln'>  2</span>  // SOLO para Vercel: todas las direcciones llegan a este archivo y acá se carga la página pedida.
-<span class='ln'>  3</span>  // En XAMPP no se usa (Apache ejecuta cada .php directamente).
-<span class='ln'>  4</span>  $ruta = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
-<span class='ln'>  5</span>  if ($ruta === '') $ruta = 'index.php';
-<span class='ln'>  6</span>  
-<span class='ln'>  7</span>  // Archivos de diseño (css e imágenes)
-<span class='ln'>  8</span>  $tipos = ['css' =&gt; 'text/css', 'svg' =&gt; 'image/svg+xml', 'png' =&gt; 'image/png', 'jpg' =&gt; 'image/jpeg'];
-<span class='ln'>  9</span>  if (preg_match('#^(css|img)/[\w.-]+$#', $ruta) &amp;&amp; is_file(__DIR__ . "/../$ruta")) {
-<span class='ln'> 10</span>      header('Content-Type: ' . $tipos[pathinfo($ruta, PATHINFO_EXTENSION)]);
-<span class='ln'> 11</span>      readfile(__DIR__ . "/../$ruta");
-<span class='ln'> 12</span>      exit;
-<span class='ln'> 13</span>  }
-<span class='ln'> 14</span>  
-<span class='ln'> 15</span>  // Páginas permitidas (lista blanca: nadie puede pedir inc/conexion.php ni otros archivos internos)
-<span class='ln'> 16</span>  $paginas = ['index.php', 'productos.php', 'contacto.php', 'registro.php', 'login.php', 'salir.php', 'admin.php'];
-<span class='ln'> 17</span>  if (!in_array($ruta, $paginas)) {
-<span class='ln'> 18</span>      http_response_code(404);
-<span class='ln'> 19</span>      exit('Página no encontrada');
-<span class='ln'> 20</span>  }
-<span class='ln'> 21</span>  chdir(__DIR__ . '/..');
-<span class='ln'> 22</span>  require $ruta;</pre></article><article class='archivo' id='a15'><h2><span class='carpeta'>05_Web_Proyecto/</span>inc/vercel.php</h2><p class='resumen'><b>Qué hace:</b> Solo para Vercel: se conecta a PostgreSQL y crea las mismas tablas la primera vez.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
-<span class='ln'>  2</span>  // SOLO para el sitio publicado en Vercel (en XAMPP este archivo no se usa).
-<span class='ln'>  3</span>  // Vercel no tiene MySQL: se usa una base PostgreSQL (Neon) con la misma tabla "productos".
-<span class='cm'>     // DATABASE_URL tiene servidor, usuario, clave y base en una sola dirección; parse_url la separa.</span>
-<span class='ln'>  4</span>  $p = parse_url(getenv('DATABASE_URL'));
-<span class='ln'>  5</span>  parse_str($p['query'] ?? '', $q);
-<span class='cm'>     // Arma el DSN de PostgreSQL (pgsql). sslmode = conexión cifrada.</span>
-<span class='ln'>  6</span>  $dsn = sprintf('pgsql:host=%s;port=%d;dbname=%s;sslmode=%s', $p['host'], $p['port'] ?? 5432, ltrim($p['path'], '/'), $q['sslmode'] ?? 'require');
-<span class='cm'>     // Neon (el servicio de PostgreSQL) necesita además el nombre del proyecto.</span>
-<span class='ln'>  7</span>  if (str_ends_with($p['host'], '.neon.tech')) { // Neon pide el nombre del proyecto
-<span class='ln'>  8</span>      $dsn .= ";options='endpoint=" . preg_replace('/-pooler$/', '', explode('.', $p['host'])[0]) . "'";
-<span class='ln'>  9</span>  }
-<span class='cm'>     // Misma clase PDO que en MySQL: por eso el resto del código no cambia.</span>
-<span class='ln'> 10</span>  $db = new PDO($dsn, urldecode($p['user']), urldecode($p['pass'] ?? ''));
-<span class='ln'> 11</span>  $db-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-<span class='ln'> 12</span>  $db-&gt;setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-<span class='ln'> 13</span>  
-<span class='ln'> 14</span>  // La tabla va en un esquema propio. La primera vez se crea y se cargan las 4 yerbas (igual que database.sql).
-<span class='cm'>     // Las tablas van en un esquema propio (como una carpeta dentro de la base).</span>
-<span class='ln'> 15</span>  $db-&gt;exec('CREATE SCHEMA IF NOT EXISTS ashab_web');
-<span class='ln'> 16</span>  $db-&gt;exec('SET search_path TO ashab_web');
-<span class='cm'>     // Si la tabla productos todavía no existe (primera visita), se crea...</span>
-<span class='ln'> 17</span>  if (!$db-&gt;query("SELECT to_regclass('ashab_web.productos')")-&gt;fetchColumn()) {
-<span class='ln'> 18</span>      $db-&gt;exec("CREATE TABLE productos (
-<span class='cm'>             // SERIAL es el AUTO_INCREMENT de PostgreSQL.</span>
-<span class='ln'> 19</span>          id SERIAL PRIMARY KEY, nombre VARCHAR(80) NOT NULL, descripcion VARCHAR(200) NOT NULL,
-<span class='ln'> 20</span>          presentacion VARCHAR(60) NOT NULL, precio_publico DECIMAL(10,2) NOT NULL,
-<span class='ln'> 21</span>          precio_mayorista_kg DECIMAL(10,2) NOT NULL, stock INT NOT NULL DEFAULT 0, activo SMALLINT NOT NULL DEFAULT 1)");
-<span class='cm'>         // ...y se cargan las 4 yerbas tomando el primer INSERT de database.sql.</span>
-<span class='ln'> 22</span>      $sql = file_get_contents(__DIR__ . '/../database.sql');
-<span class='ln'> 23</span>      $inicio = strpos($sql, 'INSERT INTO productos');
-<span class='ln'> 24</span>      $db-&gt;exec(substr($sql, $inicio, strpos($sql, ';', $inicio) - $inicio + 1));
-<span class='ln'> 25</span>  }
-<span class='cm'>     // Lo mismo con la tabla usuarios.</span>
-<span class='ln'> 26</span>  if (!$db-&gt;query("SELECT to_regclass('ashab_web.usuarios')")-&gt;fetchColumn()) {
-<span class='ln'> 27</span>      $db-&gt;exec("CREATE TABLE usuarios (id SERIAL PRIMARY KEY, nombre VARCHAR(100) NOT NULL,
-<span class='ln'> 28</span>          email VARCHAR(150) NOT NULL UNIQUE, contrasena VARCHAR(255) NOT NULL,
-<span class='ln'> 29</span>          rol VARCHAR(10) NOT NULL DEFAULT 'cliente' CHECK (rol IN ('cliente','admin')), fecha_registro TIMESTAMP NOT NULL)");
-<span class='ln'> 30</span>  }</pre><h3 class='t-sin'>2 · Para decir en voz alta <small>(mismo código, sin comentarios: explicá cada línea y verificá arriba)</small></h3><pre class='sin'><span class='ln'>  1</span>  &lt;?php
-<span class='ln'>  2</span>  // SOLO para el sitio publicado en Vercel (en XAMPP este archivo no se usa).
-<span class='ln'>  3</span>  // Vercel no tiene MySQL: se usa una base PostgreSQL (Neon) con la misma tabla "productos".
-<span class='ln'>  4</span>  $p = parse_url(getenv('DATABASE_URL'));
-<span class='ln'>  5</span>  parse_str($p['query'] ?? '', $q);
-<span class='ln'>  6</span>  $dsn = sprintf('pgsql:host=%s;port=%d;dbname=%s;sslmode=%s', $p['host'], $p['port'] ?? 5432, ltrim($p['path'], '/'), $q['sslmode'] ?? 'require');
-<span class='ln'>  7</span>  if (str_ends_with($p['host'], '.neon.tech')) { // Neon pide el nombre del proyecto
-<span class='ln'>  8</span>      $dsn .= ";options='endpoint=" . preg_replace('/-pooler$/', '', explode('.', $p['host'])[0]) . "'";
-<span class='ln'>  9</span>  }
-<span class='ln'> 10</span>  $db = new PDO($dsn, urldecode($p['user']), urldecode($p['pass'] ?? ''));
-<span class='ln'> 11</span>  $db-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-<span class='ln'> 12</span>  $db-&gt;setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-<span class='ln'> 13</span>  
-<span class='ln'> 14</span>  // La tabla va en un esquema propio. La primera vez se crea y se cargan las 4 yerbas (igual que database.sql).
-<span class='ln'> 15</span>  $db-&gt;exec('CREATE SCHEMA IF NOT EXISTS ashab_web');
-<span class='ln'> 16</span>  $db-&gt;exec('SET search_path TO ashab_web');
-<span class='ln'> 17</span>  if (!$db-&gt;query("SELECT to_regclass('ashab_web.productos')")-&gt;fetchColumn()) {
-<span class='ln'> 18</span>      $db-&gt;exec("CREATE TABLE productos (
-<span class='ln'> 19</span>          id SERIAL PRIMARY KEY, nombre VARCHAR(80) NOT NULL, descripcion VARCHAR(200) NOT NULL,
-<span class='ln'> 20</span>          presentacion VARCHAR(60) NOT NULL, precio_publico DECIMAL(10,2) NOT NULL,
-<span class='ln'> 21</span>          precio_mayorista_kg DECIMAL(10,2) NOT NULL, stock INT NOT NULL DEFAULT 0, activo SMALLINT NOT NULL DEFAULT 1)");
-<span class='ln'> 22</span>      $sql = file_get_contents(__DIR__ . '/../database.sql');
-<span class='ln'> 23</span>      $inicio = strpos($sql, 'INSERT INTO productos');
-<span class='ln'> 24</span>      $db-&gt;exec(substr($sql, $inicio, strpos($sql, ';', $inicio) - $inicio + 1));
-<span class='ln'> 25</span>  }
-<span class='ln'> 26</span>  if (!$db-&gt;query("SELECT to_regclass('ashab_web.usuarios')")-&gt;fetchColumn()) {
-<span class='ln'> 27</span>      $db-&gt;exec("CREATE TABLE usuarios (id SERIAL PRIMARY KEY, nombre VARCHAR(100) NOT NULL,
-<span class='ln'> 28</span>          email VARCHAR(150) NOT NULL UNIQUE, contrasena VARCHAR(255) NOT NULL,
-<span class='ln'> 29</span>          rol VARCHAR(10) NOT NULL DEFAULT 'cliente' CHECK (rol IN ('cliente','admin')), fecha_registro TIMESTAMP NOT NULL)");
-<span class='ln'> 30</span>  }</pre></article>
 <div class='parte'><span>Parte 2</span>Web de Berasoft</div>
-<h1 id='s13'>13. Web de Berasoft</h1><p>No usa base de datos: los datos de la empresa, los servicios y la cuenta del socio están en inc/datos.php.</p><article class='archivo' id='a16'><h2><span class='carpeta'>04_Web_Consultora/</span>inc/datos.php</h2><p class='resumen'><b>Qué hace:</b> Datos de Berasoft, lista de servicios, cuenta del socio (con la contraseña encriptada) y funciones comunes.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
+<h1 id='s12'>12. Web de Berasoft</h1><p>No usa base de datos: los datos de la empresa, los servicios y la cuenta del socio están en inc/datos.php.</p><article class='archivo' id='a14'><h2><span class='carpeta'>04_Web_Consultora/</span>inc/datos.php</h2><p class='resumen'><b>Qué hace:</b> Datos de Berasoft, lista de servicios, cuenta del socio (con la contraseña encriptada) y funciones comunes.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
 <span class='ln'>  2</span>  // Datos de la empresa que se usan en varias páginas. Si algo cambia, se cambia solo acá.
 <span class='cm'>     // Abre la sesión solo si todavía no está abierta (datos.php se incluye desde varias páginas).</span>
 <span class='ln'>  3</span>  if (session_status() === PHP_SESSION_NONE) session_start(); // abre la sesión (una sola vez)
@@ -1469,7 +1338,7 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <span class='ln'>  5</span>  const EMPRESA      = 'Berasoft S.R.L.';
 <span class='ln'>  6</span>  const WHATSAPP     = '5491133486017';
 <span class='ln'>  7</span>  const EMAIL        = 'juancruzceresani@gmail.com';
-<span class='ln'>  8</span>  const URL_ASHAB    = 'https://ashab-yerba.vercel.app'; // sitio publicado de nuestro cliente
+<span class='ln'>  8</span>  const URL_ASHAB    = 'http://localhost/ashab/'; // sitio de nuestro cliente (en la misma computadora, con XAMPP)
 <span class='ln'>  9</span>  
 <span class='ln'> 10</span>  // Cuenta del socio para entrar al panel. La web no tiene base de datos: la contraseña se guarda
 <span class='ln'> 11</span>  // encriptada con password_hash (no se puede leer). Contraseña: berasoft2026
@@ -1512,7 +1381,7 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <span class='ln'>  5</span>  const EMPRESA      = 'Berasoft S.R.L.';
 <span class='ln'>  6</span>  const WHATSAPP     = '5491133486017';
 <span class='ln'>  7</span>  const EMAIL        = 'juancruzceresani@gmail.com';
-<span class='ln'>  8</span>  const URL_ASHAB    = 'https://ashab-yerba.vercel.app'; // sitio publicado de nuestro cliente
+<span class='ln'>  8</span>  const URL_ASHAB    = 'http://localhost/ashab/'; // sitio de nuestro cliente (en la misma computadora, con XAMPP)
 <span class='ln'>  9</span>  
 <span class='ln'> 10</span>  // Cuenta del socio para entrar al panel. La web no tiene base de datos: la contraseña se guarda
 <span class='ln'> 11</span>  // encriptada con password_hash (no se puede leer). Contraseña: berasoft2026
@@ -1542,7 +1411,7 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <span class='ln'> 35</span>  // true si el socio inició sesión.
 <span class='ln'> 36</span>  function logueado() {
 <span class='ln'> 37</span>      return !empty($_SESSION['admin']);
-<span class='ln'> 38</span>  }</pre></article><article class='archivo' id='a17'><h2><span class='carpeta'>04_Web_Consultora/</span>login.php</h2><p class='resumen'><b>Qué hace:</b> Inicio de sesión del socio: compara email y contraseña con la cuenta de datos.php.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
+<span class='ln'> 38</span>  }</pre></article><article class='archivo' id='a15'><h2><span class='carpeta'>04_Web_Consultora/</span>login.php</h2><p class='resumen'><b>Qué hace:</b> Inicio de sesión del socio: compara email y contraseña con la cuenta de datos.php.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
 <span class='ln'>  2</span>  // Inicio de sesión del socio: compara el email y la contraseña con la cuenta de inc/datos.php.
 <span class='ln'>  3</span>  require_once 'inc/datos.php';
 <span class='ln'>  4</span>  $titulo = 'Ingresar';
@@ -1610,7 +1479,7 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <span class='ln'> 30</span>      &lt;button class="boton"&gt;Ingresar&lt;/button&gt;
 <span class='ln'> 31</span>    &lt;/form&gt;
 <span class='ln'> 32</span>  &lt;/section&gt;
-<span class='ln'> 33</span>  &lt;?php require 'inc/pie.php'; ?&gt;</pre></article><article class='archivo' id='a18'><h2><span class='carpeta'>04_Web_Consultora/</span>panel.php</h2><p class='resumen'><b>Qué hace:</b> Panel del socio: solo se ve con sesión iniciada. Muestra servicios, precios y clientes.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
+<span class='ln'> 33</span>  &lt;?php require 'inc/pie.php'; ?&gt;</pre></article><article class='archivo' id='a16'><h2><span class='carpeta'>04_Web_Consultora/</span>panel.php</h2><p class='resumen'><b>Qué hace:</b> Panel del socio: solo se ve con sesión iniciada. Muestra servicios, precios y clientes.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
 <span class='ln'>  2</span>  // Panel del socio: solo se ve con la sesión iniciada. Resume servicios, precios y clientes.
 <span class='ln'>  3</span>  require_once 'inc/datos.php';
 <span class='cm'>     // Protección de la página: sin sesión redirige al login y corta con exit.</span>
@@ -1666,7 +1535,7 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <span class='ln'> 25</span>    &lt;tr&gt;&lt;th&gt;Cliente&lt;/th&gt;&lt;th&gt;Trabajo&lt;/th&gt;&lt;th&gt;Sitio&lt;/th&gt;&lt;/tr&gt;
 <span class='ln'> 26</span>    &lt;tr&gt;&lt;td&gt;ASHAB · yerba mate&lt;/td&gt;&lt;td&gt;Catálogo con MySQL, cuentas de clientes y pedidos por WhatsApp&lt;/td&gt;&lt;td&gt;&lt;a href="&lt;?= URL_ASHAB ?&gt;"&gt;&lt;?= URL_ASHAB ?&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
 <span class='ln'> 27</span>  &lt;/table&gt;
-<span class='ln'> 28</span>  &lt;?php require 'inc/pie.php'; ?&gt;</pre></article><article class='archivo' id='a19'><h2><span class='carpeta'>04_Web_Consultora/</span>salir.php</h2><p class='resumen'><b>Qué hace:</b> Cierra la sesión del socio.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
+<span class='ln'> 28</span>  &lt;?php require 'inc/pie.php'; ?&gt;</pre></article><article class='archivo' id='a17'><h2><span class='carpeta'>04_Web_Consultora/</span>salir.php</h2><p class='resumen'><b>Qué hace:</b> Cierra la sesión del socio.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
 <span class='ln'>  2</span>  // Cerrar sesión: borra la sesión y vuelve al inicio.
 <span class='ln'>  3</span>  require_once 'inc/datos.php';
 <span class='cm'>     // Vacía y destruye la sesión, y vuelve al inicio.</span>
@@ -1679,7 +1548,7 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <span class='ln'>  4</span>  $_SESSION = [];
 <span class='ln'>  5</span>  session_destroy();
 <span class='ln'>  6</span>  header('Location: index.php');
-<span class='ln'>  7</span>  exit;</pre></article><article class='archivo' id='a20'><h2><span class='carpeta'>04_Web_Consultora/</span>inc/cabecera.php</h2><p class='resumen'><b>Qué hace:</b> Menú de la web de Berasoft (con Ingresar, o Panel y Salir si hay sesión).</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
+<span class='ln'>  7</span>  exit;</pre></article><article class='archivo' id='a18'><h2><span class='carpeta'>04_Web_Consultora/</span>inc/cabecera.php</h2><p class='resumen'><b>Qué hace:</b> Menú de la web de Berasoft (con Ingresar, o Panel y Salir si hay sesión).</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
 <span class='ln'>  2</span>  // Cabecera común. Cada página define $titulo y $activa (el nombre del menú que se subraya).
 <span class='cm'>     // require_once: incluye datos.php una sola vez aunque se pida de nuevo.</span>
 <span class='ln'>  3</span>  require_once __DIR__ . '/datos.php';
@@ -1751,7 +1620,7 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <span class='ln'> 32</span>      &lt;a href="contacto.php" class="boton"&gt;Pedir presupuesto&lt;/a&gt;
 <span class='ln'> 33</span>    &lt;/nav&gt;
 <span class='ln'> 34</span>  &lt;/header&gt;
-<span class='ln'> 35</span>  &lt;main&gt;</pre></article><article class='archivo' id='a21'><h2><span class='carpeta'>04_Web_Consultora/</span>inc/pie.php</h2><p class='resumen'><b>Qué hace:</b> Pie y botón flotante de WhatsApp de Berasoft.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;/main&gt;
+<span class='ln'> 35</span>  &lt;main&gt;</pre></article><article class='archivo' id='a19'><h2><span class='carpeta'>04_Web_Consultora/</span>inc/pie.php</h2><p class='resumen'><b>Qué hace:</b> Pie y botón flotante de WhatsApp de Berasoft.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;/main&gt;
 <span class='ln'>  2</span>  &lt;footer class="pie"&gt;
 <span class='ln'>  3</span>    &lt;div&gt;
 <span class='ln'>  4</span>      &lt;img src="img/icono.svg" alt="" width="48"&gt;
@@ -1785,7 +1654,7 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <span class='ln'> 14</span>  &lt;!-- Botón fijo de atención al cliente --&gt;
 <span class='ln'> 15</span>  &lt;a class="whatsapp" href="&lt;?= whatsapp('Hola Berasoft, quiero hacer una consulta.') ?&gt;"&gt;WhatsApp&lt;/a&gt;
 <span class='ln'> 16</span>  &lt;/body&gt;
-<span class='ln'> 17</span>  &lt;/html&gt;</pre></article><article class='archivo' id='a22'><h2><span class='carpeta'>04_Web_Consultora/</span>servicios.php</h2><p class='resumen'><b>Qué hace:</b> Lista de servicios con su precio y un botón de WhatsApp para pedir presupuesto.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
+<span class='ln'> 17</span>  &lt;/html&gt;</pre></article><article class='archivo' id='a20'><h2><span class='carpeta'>04_Web_Consultora/</span>servicios.php</h2><p class='resumen'><b>Qué hace:</b> Lista de servicios con su precio y un botón de WhatsApp para pedir presupuesto.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
 <span class='ln'>  2</span>  // Servicios (boceto 2): un bloque por servicio con precio de referencia.
 <span class='ln'>  3</span>  $titulo = 'Servicios';
 <span class='ln'>  4</span>  $activa = 'Servicios';
@@ -1831,7 +1700,7 @@ footer { text-align: center; color: var(--m); font-size: 12px; margin-top: 30px;
 <span class='ln'> 20</span>      &lt;/div&gt;
 <span class='ln'> 21</span>    &lt;/article&gt;
 <span class='ln'> 22</span>  &lt;?php endforeach; ?&gt;
-<span class='ln'> 23</span>  &lt;?php require 'inc/pie.php'; ?&gt;</pre></article><article class='archivo' id='a23'><h2><span class='carpeta'>04_Web_Consultora/</span>contacto.php</h2><p class='resumen'><b>Qué hace:</b> Un botón de WhatsApp por servicio, más email y horario.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
+<span class='ln'> 23</span>  &lt;?php require 'inc/pie.php'; ?&gt;</pre></article><article class='archivo' id='a21'><h2><span class='carpeta'>04_Web_Consultora/</span>contacto.php</h2><p class='resumen'><b>Qué hace:</b> Un botón de WhatsApp por servicio, más email y horario.</p><h3 class='t-con'>1 · Para estudiar <small>(con comentarios entre líneas)</small></h3><pre class='con'><span class='ln'>  1</span>  &lt;?php
 <span class='ln'>  2</span>  // Contacto (boceto 5): la atención es por WhatsApp. Cada botón abre el chat con el pedido ya escrito.
 <span class='ln'>  3</span>  // No hay formulario ni base de datos.
 <span class='ln'>  4</span>  $titulo = 'Contacto';

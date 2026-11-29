@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {          // el formulario se envió
             exit;
         } catch (PDOException $e) {
             // Código 23000 = se repitió un valor UNIQUE: ese email ya está registrado
-            if ($e->getCode() == 23000 || $e->getCode() == 23505) $error = 'Ya existe una cuenta con ese email.';
+            if ($e->getCode() == 23000) $error = 'Ya existe una cuenta con ese email.';
             else throw $e;
         }
     }
