@@ -5,7 +5,7 @@ if (session_status() === PHP_SESSION_NONE) session_start(); // abre la sesión (
 const EMPRESA      = 'Berasoft S.R.L.';
 const WHATSAPP     = '5491133486017';
 const EMAIL        = 'juancruzceresani@gmail.com';
-const URL_ASHAB    = 'https://ashab-yerba.vercel.app'; // sitio publicado de nuestro cliente
+const URL_ASHAB    = 'http://localhost/ashab/'; // sitio de nuestro cliente (en la misma computadora, con XAMPP)
 
 // Cuenta del socio para entrar al panel. La web no tiene base de datos: la contraseña se guarda
 // encriptada con password_hash (no se puede leer). Contraseña: berasoft2026

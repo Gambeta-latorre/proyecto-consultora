@@ -19,7 +19,6 @@ Usuario de prueba: `demo@ashab.com` · contraseña `ashab123`.
 | `inc/conexion.php` | Conexión PDO a MySQL |
 | `inc/cabecera.php`, `inc/pie.php` | Se repiten en todas las páginas |
 | `database.sql` | Crea la base `ashab`, las tablas `productos` (4 yerbas con stock) y `usuarios` (con rol, y el usuario de prueba) |
-| `api/index.php`, `inc/vercel.php`, `vercel.json` | Solo para el sitio publicado en Vercel |
 
 ## Correrlo en XAMPP
 1. Copiar esta carpeta en `C:\xampp\htdocs\ashab`.

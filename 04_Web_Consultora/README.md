@@ -12,5 +12,4 @@ Hecho con **HTML, CSS y PHP**, sin JavaScript. El menú del celular se abre con 
 ## Correrlo en XAMPP
 Copiar la carpeta en `C:\xampp\htdocs\berasoft` y abrir **http://localhost/berasoft/**.
 
-## Publicado
-`api/index.php` y `vercel.json` son solo para Vercel: todas las direcciones pasan por `api/index.php`, que carga la página pedida si está en la lista blanca.
+

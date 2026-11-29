@@ -5,7 +5,6 @@
 __pycache__/
 *.pyc
 _superseded/
-.vercel/
 node_modules/
 data/
 *.log

@@ -1,11 +1,6 @@
 <?php
 // Conexión a la base de datos MySQL con PDO.
 // En XAMPP alcanzan los valores por defecto: servidor localhost, usuario root, sin contraseña.
-// (Solo en el sitio publicado en Vercel llega DATABASE_URL y se usa inc/vercel.php.)
-if (getenv('DATABASE_URL')) {
-    require __DIR__ . '/vercel.php';
-    return;
-}
 
 $servidor = 'localhost';
 $base     = 'ashab';
