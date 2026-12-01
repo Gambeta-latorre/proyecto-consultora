@@ -2,7 +2,7 @@
 
 No usamos frameworks: cada página es un archivo `.php` que hace todo (pide datos, valida y muestra). Lo que se repite está en `inc/`.
 
-## ASHAB (`05_Web_Proyecto/`)
+## ASHAB (`ashab/`)
 
 | Parte | Para qué sirve |
 |---|---|
@@ -15,7 +15,7 @@ No usamos frameworks: cada página es un archivo `.php` que hace todo (pide dato
 | **`css/estilos.css`** | Todo el diseño, incluida la versión para celular. |
 | **`database.sql`** | Crea la base `ashab`, las tablas y los datos iniciales. Se importa en phpMyAdmin. |
 
-## Berasoft (`04_Web_Consultora/`)
+## Berasoft (`berasoft/`)
 
 | Parte | Para qué sirve |
 |---|---|

@@ -19,11 +19,11 @@ El código completo, con comentarios entre líneas y abajo sin comentarios, est�
 ## Mapa del proyecto
 
 ```
-05_Web_Proyecto/      el sitio de ASHAB (usa MySQL)
+ashab/                el sitio de ASHAB (usa MySQL)
   páginas .php        lo que ve el visitante: inicio, productos, contacto, registro, login, admin
   inc/                partes que se repiten: configuración, conexión, cabecera y pie
   css/estilos.css     el diseño
   database.sql        crea la base de datos
-04_Web_Consultora/    la web de Berasoft (no usa base de datos)
+berasoft/             la web de Berasoft (no usa base de datos)
   inc/datos.php       datos de la empresa, servicios y cuenta del socio
 ```

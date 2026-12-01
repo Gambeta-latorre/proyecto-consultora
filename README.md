@@ -25,7 +25,7 @@
 ## Cómo instalar y correr (XAMPP)
 
 1. Abrir **XAMPP** y darle **Start** a **Apache** y **MySQL**.
-2. Copiar `05_Web_Proyecto` como `C:\xampp\htdocs\ashab` y `04_Web_Consultora` como `C:\xampp\htdocs\berasoft`.
+2. Copiar las carpetas `ashab` y `berasoft` dentro de `C:\xampp\htdocs\`.
 3. Entrar a <http://localhost/phpmyadmin> → **Importar** → elegir `ashab\database.sql` → **Importar**.
 4. Abrir <http://localhost/ashab/> y <http://localhost/berasoft/>.
 
@@ -38,7 +38,7 @@
 ## Arquitectura
 
 ```
-05_Web_Proyecto/ (ASHAB)
+ashab/ (sitio de ASHAB)
   index.php            inicio: portada y yerbas
   productos.php        catálogo con precios, stock y botón de WhatsApp
   contacto.php         WhatsApp, horario y email
@@ -53,7 +53,7 @@
   css/estilos.css      diseño y reglas para el celular
   database.sql         crea la base ashab con sus tablas y datos
 
-04_Web_Consultora/ (Berasoft)
+berasoft/ (web de Berasoft)
   index.php · servicios.php · trabajos.php · nosotros.php · contacto.php
   login.php · panel.php · salir.php     panel del socio
   inc/datos.php        datos de la empresa, servicios y cuenta del socio
