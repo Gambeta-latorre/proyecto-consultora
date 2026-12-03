@@ -86,6 +86,8 @@ Las dos tablas son independientes: los pedidos no se guardan porque se cierran p
 
 | Documento | Dónde |
 |---|---|
+| Informe Scrum (LibreOffice) | [`docs/scrum/Informe_Scrum_Berasoft_ASHAB.odt`](docs/scrum/Informe_Scrum_Berasoft_ASHAB.odt) y [PDF](docs/scrum/Informe_Scrum_Berasoft_ASHAB.pdf) |
+| Contenido para el tablero de Leantime (metas, sprints, historias, tareas) | [`docs/scrum/Leantime_carga.md`](docs/scrum/Leantime_carga.md) |
 | Carpeta física (PDF para imprimir) | [`docs/Carpeta_Proyecto_Final_Berasoft_ASHAB.pdf`](docs/Carpeta_Proyecto_Final_Berasoft_ASHAB.pdf) |
 | Presentación final | [`presentacion/Presentacion_Final_ASHAB.pdf`](presentacion/Presentacion_Final_ASHAB.pdf) y [`.pptx`](presentacion/Presentacion_Final_ASHAB.pptx) |
 | Presentación completa (con anexos de DFD) | [`presentacion/Presentacion_ASHAB_Berasoft.pptx`](presentacion/Presentacion_ASHAB_Berasoft.pptx) |
