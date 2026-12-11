@@ -1,0 +1,1297 @@
+<title>Aprender el código de ASHAB</title>
+<meta name="claude:search" content="Página de estudio extensa para aprender HTML, CSS, PHP y MySQL usando como ejemplo el código real del sitio de yerba mate ASHAB y de la consultora Berasoft. Cada capítulo explica el lenguaje con fragmentos del proyecto, laboratorios para probar funciones y preguntas con corrección al instante. Termina con un examen, preguntas de defensa con respuestas modelo y un glosario. Parecido a un cuaderno de estudio o curso interactivo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: un cuaderno de estudio para defender un proyecto escolar
+   IDEA la libreta de la yerbatera: verde yerba, dorado de la etiqueta, fichas de estudio
+   PICTURE el recorrido de un pedido (navegador → Apache → PHP → MySQL → HTML) dibujado grande, con una ficha que viaja
+   COLOUR blanco, verde yerba #1f4d3a dominante, verde hoja de apoyo, dorado #c9a227 como acento
+   TYPE Archivo 800 + Inter, código en JetBrains Mono
+   LAYOUT laptop: banda verde con título arriba y el recorrido ancho debajo; teléfono: título, recorrido vertical, capítulos */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1813);--ink:light-dark(#14231b,#e7efe9);--soft:light-dark(#4f5f56,#a9bbb0);
+--verde:light-dark(#1f4d3a,#1f4d3a);--verde2:light-dark(#2f7a57,#6cc79a);--hoja:light-dark(#e9f2ec,#15261d);
+--dorado:light-dark(#c9a227,#e0bb44);--line:light-dark(#d7e3db,#26392e);--card:light-dark(#f6faf7,#132119);
+--code:light-dark(#0f2219,#09120d);--codeink:#e4efe8;--ok:light-dark(#1d7a46,#5fd193);--bad:light-dark(#b3261e,#ff8a80);
+--okbg:light-dark(#e6f5ec,#123222);--badbg:light-dark(#fbe9e7,#3a1715)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:21px;margin-top:1.8em;font-weight:700}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--verde2)}
+code,pre,.out{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
+p code,li code,td code,summary code{background:var(--hoja);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+/* portada */
+.hero{background:#1f4d3a;color:#f2f7f3;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem);padding-bottom:2.4rem}
+.hero h1{font-size:clamp(36px,5.6vw,60px);font-weight:800;max-width:15ch;color:#fff}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero p{color:#d5e6db;font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{border-top:2px solid #c9a227;padding-top:8px}
+.stat b{display:block;font:800 32px/1 Archivo,sans-serif;color:#fff}
+.stat span{font-size:13.5px;color:#cfe1d6}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:34px}
+.route::before{content:"";position:absolute;left:6%;right:6%;top:46px;height:4px;background:repeating-linear-gradient(90deg,#c9a227 0 14px,transparent 14px 22px)}
+.st{position:relative;text-align:center}
+.st .ic{width:92px;height:92px;margin:0 auto 10px;border-radius:50%;background:#173a2b;border:3px solid #c9a227;display:grid;place-items:center;position:relative;z-index:1}
+.st .ic svg{width:52px;height:52px}
+.st b{display:block;font:700 17px/1.2 Archivo,sans-serif;color:#fff}
+.st small{display:block;color:#cfe1d6;font-size:13.5px;line-height:1.4;margin-top:4px}
+.st code{color:#ffe08a;font-size:12.5px}
+.ficha{position:absolute;top:34px;left:6%;width:28px;height:28px;border-radius:7px;background:#c9a227;box-shadow:0 0 0 4px #1f4d3a;z-index:2;animation:viaje 9s ease-in-out infinite}
+@keyframes viaje{0%,8%{left:calc(10% - 14px)}20%,28%{left:calc(30% - 14px)}40%,48%{left:calc(50% - 14px)}60%,68%{left:calc(70% - 14px)}80%,100%{left:calc(90% - 14px)}}
+@media (prefers-reduced-motion:reduce){.ficha{animation:none;left:calc(50% - 14px)}}
+/* barra */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:21}
+.bar .wrap{display:flex;gap:14px;align-items:center;padding-block:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}
+.chips a{flex:none;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:7px 12px;border-radius:99px;border:1px solid var(--line)}
+.chips a:hover{border-color:var(--verde2)}
+.chips a.on{background:var(--verde);color:#fff;border-color:var(--verde)}
+.score{white-space:nowrap;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+.meter{width:90px;height:8px;border-radius:9px;background:var(--hoja);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--dorado);transition:width .3s}
+/* capítulos */
+.cap{padding-block:clamp(36px,5vw,72px);border-bottom:1px solid var(--line)}
+.cap:nth-of-type(even){background:var(--card)}
+.caphead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:8px 30px;align-items:end;margin-bottom:18px}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--verde2);margin-bottom:6px}
+.lead{font-size:18.5px;color:var(--soft);max-width:62ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.code{margin:14px 0 20px;border-radius:10px;overflow:hidden;background:var(--code);border:1px solid var(--line)}
+.code .file{font:600 13px/1 "JetBrains Mono",monospace;color:#c9a227;padding:10px 14px;border-bottom:1px solid #24402f;background:#0b1a13}
+.code pre{margin:0;padding:14px;overflow-x:auto;color:var(--codeink);font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace;tab-size:4}
+.code pre code{font-size:inherit;background:none;padding:0}
+.token.comment,.token.prolog{color:#88a896;font-style:italic}
+.token.keyword,.token.important,.token.atrule{color:#ffd166}
+.token.string,.token.attr-value{color:#9be0b4}
+.token.variable{color:#8ecbff}
+.token.function{color:#ffb38a}
+.token.number,.token.boolean,.token.constant{color:#f5a3d0}
+.token.tag,.token.selector{color:#ffd166}
+.token.attr-name,.token.property{color:#b9d8ff}
+.token.delimiter,.token.punctuation{color:#c5d6cb}
+.note{border-left:4px solid var(--dorado);background:var(--hoja);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0;max-width:78ch}
+.note p:last-child{margin:0}
+.tbl{overflow-x:auto;margin:14px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--hoja)}
+td code{white-space:nowrap}
+/* laboratorios */
+.lab{border:2px solid var(--verde2);border-radius:12px;padding:18px;margin:20px 0;background:var(--bg)}
+.lab h4{margin:0 0 4px;font:700 18px/1.2 Archivo,sans-serif}
+.lab .sub{color:var(--soft);font-size:14.5px;margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;flex:1 1 200px}
+input[type=text],input[type=number],input[type=password],input[type=email]{font:16px Inter,sans-serif;padding:9px 11px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+input:focus{outline:2px solid var(--verde2);outline-offset:1px}
+button{font:600 15px Inter,sans-serif;padding:9px 14px;border-radius:8px;border:1.5px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;min-height:42px}
+button.alt{background:var(--bg);color:var(--ink);border-color:var(--line)}
+button:hover{filter:brightness(1.1)}
+button:active{transform:translateY(1px)}
+.out{font:14px/1.55 "JetBrains Mono",monospace;background:var(--code);color:var(--codeink);border-radius:8px;padding:12px 14px;overflow-wrap:anywhere;white-space:pre-wrap;min-height:46px}
+.out .k{color:#ffd166}.out .g{color:#9be0b4}.out .r{color:#ff9e94}
+.qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.qbtns button{max-width:100%;overflow-wrap:anywhere;font:13px "JetBrains Mono",monospace;text-align:left;min-height:40px}
+.res{overflow-x:auto}
+.res table{font-size:13.5px}
+.res td,.res th{white-space:nowrap}
+/* quiz */
+.quiz{margin:26px 0 4px}
+.quiz>h4{font:700 19px/1.2 Archivo,sans-serif;margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.quiz>h4 span{font:600 13.5px Inter,sans-serif;color:var(--soft)}
+.q{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;background:var(--bg)}
+.q .t{font-weight:600;margin-bottom:10px}
+.q .code{margin:8px 0 12px}
+.opts{display:grid;gap:8px}
+.opts button{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);text-align:left;font-weight:500;padding:10px 12px}
+.opts button:hover{border-color:var(--verde2);filter:none}
+.opts button.ok{border-color:var(--ok);background:var(--okbg)}
+.opts button.bad{border-color:var(--bad);background:var(--badbg)}
+.opts button:disabled{cursor:default;opacity:1}
+.fb{margin-top:10px;font-size:15px;padding:10px 12px;border-radius:8px}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb span{color:var(--ink);display:block;margin-top:4px}
+/* defensa */
+details.dq{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--bg)}
+details.dq summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style-position:outside}
+details.dq div{padding:0 16px 14px}
+.menu-demo{border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:420px}
+.menu-demo .mbar{display:flex;justify-content:space-between;align-items:center;background:#1f4d3a;color:#fff;padding:10px 14px;flex-wrap:wrap}
+.menu-demo input{position:absolute;opacity:0;width:1px;height:1px}
+.menu-demo label{cursor:pointer;font-size:22px;padding:2px 10px;border:1px solid #ffffff55;border-radius:6px}
+.menu-demo nav{display:none;width:100%;flex-direction:column;padding-top:8px}
+.menu-demo nav a{color:#fff;padding:5px 0}
+.menu-demo input:checked ~ nav{display:flex}
+.gridbox{border:2px dashed var(--verde2);border-radius:10px;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;max-width:100%}
+.gridbox div{background:var(--hoja);border-radius:8px;padding:12px;font-weight:600;font-size:14px}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fcard{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--bg)}
+.fcard b{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--verde2)}
+.fcard p{font-size:14.5px;margin:6px 0 0}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 28px}
+.gl dt{font-weight:700;margin-top:10px}
+.gl dd{margin:0;color:var(--soft);font-size:15px}
+footer{padding-block:28px;color:var(--soft);font-size:14px}
+@media (max-width:860px){.hero .top,.two{grid-template-columns:minmax(0,1fr)}.caphead{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.route{grid-template-columns:minmax(0,1fr);gap:0}
+.route::before{left:44px;right:auto;top:10px;bottom:10px;width:4px;height:auto;background:repeating-linear-gradient(180deg,#c9a227 0 14px,transparent 14px 22px)}
+.st{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;text-align:left;align-items:center;padding:6px 0}
+.st .ic{width:72px;height:72px;margin:0 10px}.st .ic svg{width:40px;height:40px}
+.ficha{display:none}
+.score .meter{display:none}
+table{font-size:13.5px}th,td{padding:7px 6px}
+}
+</style>
+
+<header class="hero gut">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Aprender el código de ASHAB</h1>
+    <p>HTML, CSS, PHP y MySQL explicados con el código real del proyecto. Cada capítulo tiene fragmentos del sitio, un laboratorio para probar y preguntas que se corrigen solas. Al final: examen, preguntas de defensa y glosario.</p>
+   </div>
+   <div class="stats">
+    <div class="stat"><b>4</b><span>lenguajes</span></div>
+    <div class="stat"><b>11</b><span>archivos PHP en ASHAB</span></div>
+    <div class="stat"><b>2</b><span>tablas en MySQL</span></div>
+    <div class="stat"><b id="totq">0</b><span>preguntas para practicar</span></div>
+   </div>
+  </div>
+  <div class="route" aria-label="Recorrido de un pedido">
+   <div class="ficha" aria-hidden="true"></div>
+   <div class="st"><div class="ic"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.6"><rect x="5" y="9" width="42" height="30" rx="3"/><path d="M5 16h42M18 46h16M26 39v7"/><circle cx="10" cy="12.5" r="1" fill="#fff"/></svg></div><div><b>Navegador</b><small>Pide <code>productos.php</code></small></div></div>
+   <div class="st"><div class="ic"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.6"><rect x="9" y="6" width="34" height="12" rx="2"/><rect x="9" y="20" width="34" height="12" rx="2"/><rect x="9" y="34" width="34" height="12" rx="2"/><circle cx="16" cy="12" r="1.5" fill="#c9a227"/><circle cx="16" cy="26" r="1.5" fill="#c9a227"/><circle cx="16" cy="40" r="1.5" fill="#c9a227"/></svg></div><div><b>Apache</b><small>XAMPP recibe el pedido</small></div></div>
+   <div class="st"><div class="ic"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.6"><path d="M18 14 7 26l11 12M34 14l11 12-11 12M29 10l-6 32"/></svg></div><div><b>PHP</b><small>Ejecuta el archivo</small></div></div>
+   <div class="st"><div class="ic"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.6"><ellipse cx="26" cy="12" rx="16" ry="6"/><path d="M10 12v28c0 3.3 7.2 6 16 6s16-2.7 16-6V12M10 26c0 3.3 7.2 6 16 6s16-2.7 16-6"/></svg></div><div><b>MySQL</b><small><code>SELECT * FROM productos</code></small></div></div>
+   <div class="st"><div class="ic"><svg viewBox="0 0 52 52" fill="none" stroke="#fff" stroke-width="2.6"><path d="M14 5h17l9 9v33H14z"/><path d="M31 5v9h9M20 24h14M20 31h14M20 38h9"/></svg></div><div><b>HTML</b><small>Vuelve al navegador</small></div></div>
+  </div>
+ </div>
+</header>
+
+<nav class="bar gut" aria-label="Capítulos">
+ <div class="wrap">
+  <div class="chips" id="chips">
+   <a href="#viaje">Cómo funciona</a><a href="#html">HTML</a><a href="#css">CSS</a><a href="#php">PHP</a><a href="#formularios">Formularios</a><a href="#sesiones">Sesiones</a><a href="#sql">SQL</a><a href="#pdo">PDO</a><a href="#admin">Admin</a><a href="#seguridad">Seguridad</a><a href="#archivos">Archivos</a><a href="#berasoft">Berasoft</a><a href="#examen">Examen</a><a href="#defensa">Defensa</a><a href="#glosario">Glosario</a>
+  </div>
+  <div class="score"><span id="score">0 / 0</span><span class="meter"><i id="meterbar"></i></span><button class="alt" id="resetall" style="min-height:34px;padding:5px 10px;font-size:13px">Reiniciar</button></div>
+ </div>
+</nav>
+
+<main>
+<section class="cap gut" id="viaje"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Capítulo 1</span><h2>Cómo funciona un sitio con PHP</h2></div></div>
+ <p class="lead">Antes de cualquier lenguaje, entendé quién hace cada cosa. Es la primera pregunta de casi todas las defensas: «¿qué pasa cuando abro la página?».</p>
+ <div class="two">
+  <div>
+   <p>El sitio de ASHAB usa cuatro lenguajes y cada uno tiene un trabajo distinto:</p>
+   <div class="tbl"><table>
+    <tr><th>Lenguaje</th><th>Dónde corre</th><th>Para qué lo usamos</th></tr>
+    <tr><td><b>HTML</b></td><td>Navegador</td><td>La estructura: títulos, párrafos, menú, formularios, tarjetas.</td></tr>
+    <tr><td><b>CSS</b></td><td>Navegador</td><td>El diseño: colores verde y dorado, grilla, menú ☰ en el celular.</td></tr>
+    <tr><td><b>PHP</b></td><td>Servidor (Apache)</td><td>La lógica: arma el HTML, valida formularios, maneja la sesión.</td></tr>
+    <tr><td><b>SQL</b></td><td>MySQL (servidor)</td><td>Guardar y leer los datos: yerbas, precios, stock y usuarios.</td></tr>
+   </table></div>
+   <p><b>XAMPP</b> es el paquete que instala todo en una computadora: <b>A</b>pache (el servidor web), <b>M</b>ySQL/MariaDB (la base de datos), <b>P</b>HP y <b>P</b>erl. Por eso el sitio se abre en <code>http://localhost/ashab/</code>: <code>localhost</code> significa «esta misma computadora».</p>
+  </div>
+  <div>
+   <figure class="code"><div class="file">el recorrido de un pedido</div><pre><code class="language-none">1. Tocás «Productos»   → el navegador pide  GET http://localhost/ashab/productos.php
+2. Apache (XAMPP)      → ve que termina en .php y se lo pasa a PHP
+3. PHP                 → ejecuta productos.php de arriba hacia abajo
+4. PHP ↔ MySQL         → SELECT * FROM productos WHERE activo = 1   (vuelven 4 filas)
+5. PHP                 → arma el HTML con un foreach (una tarjeta por yerba)
+6. Apache → navegador  → llega SOLO HTML + CSS. El código PHP nunca sale del servidor.</code></pre></figure>
+   <div class="note"><p><b>Frase para la defensa:</b> «El navegador nunca ve el PHP. Apache le pasa el archivo a PHP, PHP consulta MySQL con PDO, arma el HTML y eso es lo único que llega al navegador.»</p></div>
+  </div>
+ </div>
+ <h3>Cliente y servidor</h3>
+ <p>El <b>cliente</b> es el navegador (Chrome, el celular del cliente de ASHAB). El <b>servidor</b> es la computadora con XAMPP. El cliente pide con una <b>petición HTTP</b>: <code>GET</code> cuando sólo quiere ver una página (tocar un enlace) y <code>POST</code> cuando manda datos de un formulario (registrarse, ingresar, guardar stock). El servidor responde con HTML y un <b>código de estado</b>: 200 (bien), 302 (redirigido, lo que hace <code>header('Location: …')</code>), 404 (no existe), 500 (error, lo usamos si MySQL está apagado).</p>
+ <p>Por eso podés hacer «ver código fuente» en el navegador y sólo vas a encontrar HTML: las contraseñas, las consultas SQL y los datos de conexión quedan en el servidor.</p>
+ <div class="quiz" data-q="viaje"></div>
+</div></section>
+
+<section class="cap gut" id="html"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Capítulo 2</span><h2>HTML: la estructura</h2></div></div>
+ <p class="lead">HTML no es un lenguaje de programación: es un lenguaje de <b>marcado</b>. No hace cuentas ni decide nada; describe qué es cada parte de la página con <b>etiquetas</b>.</p>
+ <div class="two">
+  <div>
+   <h3 style="margin-top:0">Etiquetas, atributos y contenido</h3>
+   <p>Una etiqueta abre y cierra: <code>&lt;h1&gt;Productos&lt;/h1&gt;</code>. Algunas no tienen cierre (<code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>). Dentro de la etiqueta de apertura van los <b>atributos</b>, que dan datos extra: <code>href</code> (a dónde lleva un enlace), <code>src</code> (qué imagen), <code>class</code> (para darle estilo con CSS), <code>name</code> (el nombre con que un dato llega a PHP).</p>
+   <p>Todas las páginas de ASHAB comparten la misma estructura. En vez de copiarla 6 veces, la escribimos una sola vez en <code>inc/cabecera.php</code> (de <code>&lt;!DOCTYPE&gt;</code> hasta <code>&lt;main&gt;</code>) e <code>inc/pie.php</code> (de <code>&lt;/main&gt;</code> hasta <code>&lt;/html&gt;</code>), y cada página las incluye con <code>require</code>.</p>
+  </div>
+  <div><figure class="code"><div class="file">estructura que arman inc/cabecera.php + inc/pie.php</div><pre><code class="language-markup">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;                                   &lt;!-- tildes y ñ --&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt; &lt;!-- celular --&gt;
+  &lt;title&gt;Productos · ASHAB&lt;/title&gt;                          &lt;!-- texto de la pestaña --&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/estilos.css&quot;&gt;            &lt;!-- conecta el CSS --&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt; … menú … &lt;/header&gt;
+  &lt;main&gt; … el contenido de cada página … &lt;/main&gt;
+  &lt;footer&gt; … contacto … &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></figure></div>
+ </div>
+ <h3>Etiquetas semánticas</h3>
+ <p>Usamos etiquetas que dicen qué <i>significa</i> cada parte, no sólo cómo se ve. Ayuda a Google, a los lectores de pantalla y a quien lee el código.</p>
+ <div class="tbl"><table>
+  <tr><th>Etiqueta</th><th>Qué es</th><th>Dónde está en ASHAB</th></tr>
+  <tr><td><code>&lt;header&gt;</code></td><td>Cabecera del sitio</td><td>Logo + menú, en <code>inc/cabecera.php</code></td></tr>
+  <tr><td><code>&lt;nav&gt;</code></td><td>Menú de navegación</td><td>Inicio, Productos, Contacto, Ingresar</td></tr>
+  <tr><td><code>&lt;main&gt;</code></td><td>Contenido principal</td><td>Lo propio de cada página</td></tr>
+  <tr><td><code>&lt;article&gt;</code></td><td>Una pieza independiente</td><td>Cada tarjeta de yerba en <code>productos.php</code></td></tr>
+  <tr><td><code>&lt;footer&gt;</code></td><td>Pie</td><td>WhatsApp, email, en <code>inc/pie.php</code></td></tr>
+  <tr><td><code>&lt;form&gt;</code></td><td>Formulario</td><td>Registro, ingreso, panel admin</td></tr>
+ </table></div>
+ <figure class="code"><div class="file">ashab/inc/cabecera.php (el HTML que llega al navegador)</div><pre><code class="language-markup">&lt;header&gt;
+  &lt;div class=&quot;barra&quot;&gt;
+    &lt;a class=&quot;marca&quot; href=&quot;index.php&quot;&gt;&lt;img src=&quot;img/logo.svg&quot; alt=&quot;&quot;&gt;&lt;span&gt;&lt;b&gt;ASHAB&lt;/b&gt;&lt;small&gt;Yerba mate&lt;/small&gt;&lt;/span&gt;&lt;/a&gt;
+    &lt;!-- Menú para celular sin JavaScript: el checkbox abre y cierra la lista --&gt;
+    &lt;input type=&quot;checkbox&quot; id=&quot;abrir-menu&quot;&gt;
+    &lt;label for=&quot;abrir-menu&quot; class=&quot;hamburguesa&quot; aria-label=&quot;Abrir menú&quot;&gt;☰&lt;/label&gt;
+    &lt;nav&gt;
+      &lt;a href=&quot;index.php&quot;&gt;Inicio&lt;/a&gt;
+      &lt;a href=&quot;productos.php&quot; class=&quot;activa&quot;&gt;Productos&lt;/a&gt;
+      …
+    &lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre></figure>
+ <p>Fijate en el truco del menú: un <code>&lt;input type="checkbox"&gt;</code> y un <code>&lt;label for="abrir-menu"&gt;</code> con el ☰. Como el <code>for</code> coincide con el <code>id</code> del checkbox, tocar el ☰ tilda o destilda el checkbox. Después el CSS muestra u oculta el <code>&lt;nav&gt;</code>. Menú de celular sin una línea de JavaScript.</p>
+ <h3>Formularios: cómo viajan los datos a PHP</h3>
+ <div class="two">
+  <div><figure class="code"><div class="file">ashab/login.php</div><pre><code class="language-markup">&lt;form method=&quot;post&quot; class=&quot;formulario&quot;&gt;
+  &lt;label&gt;Email &lt;input type=&quot;email&quot; name=&quot;email&quot; value=&quot;&quot; required&gt;&lt;/label&gt;
+  &lt;label&gt;Contraseña &lt;input type=&quot;password&quot; name=&quot;contrasena&quot; required&gt;&lt;/label&gt;
+  &lt;button class=&quot;boton&quot;&gt;Ingresar&lt;/button&gt;
+&lt;/form&gt;</code></pre></figure></div>
+  <div>
+   <ul>
+    <li><code>method="post"</code>: los datos viajan ocultos en el cuerpo de la petición, no en la dirección. Para contraseñas siempre POST.</li>
+    <li>Sin <code>action</code>: el formulario se envía a la <b>misma página</b>. Por eso <code>login.php</code> muestra el formulario y también lo procesa.</li>
+    <li><code>name="email"</code>: en PHP llega como <code>$_POST['email']</code>. <b>Sin <code>name</code>, el dato no viaja.</b></li>
+    <li><code>type="email"</code> y <code>required</code>: el navegador revisa antes de enviar. Es comodidad, no seguridad: PHP vuelve a validar todo.</li>
+    <li><code>type="password"</code>: muestra puntitos en lugar de letras.</li>
+   </ul>
+  </div>
+ </div>
+ <h3>Lo que el navegador recibe de una yerba</h3>
+ <figure class="code"><div class="file">una tarjeta de productos.php, tal como la recibe el navegador</div><pre><code class="language-markup">&lt;article class=&quot;tarjeta producto&quot;&gt;
+  &lt;h3&gt;ASHAB Tradicional&lt;/h3&gt;
+  &lt;p&gt;Yerba mate con palo, sabor intenso y clásico, la de todos los días.&lt;/p&gt;
+  &lt;p&gt;&lt;small&gt;Paquete 1 kg · caja de 10 kg&lt;/small&gt;&lt;/p&gt;
+  &lt;p class=&quot;precio&quot;&gt;Al público: $ 7.500&lt;/p&gt;
+  &lt;p class=&quot;precio&quot;&gt;Por mayor: $ 5.200 / kg&lt;/p&gt;
+  &lt;p&gt;&lt;small&gt;Stock: 50 cajas&lt;/small&gt;&lt;/p&gt;
+  &lt;a class=&quot;boton chico&quot; href=&quot;https://wa.me/5491133486017?text=Hola%20ASHAB%2C%20quiero%20pedir%20…&quot;&gt;Pedir por WhatsApp&lt;/a&gt;
+&lt;/article&gt;</code></pre></figure>
+ <p>Este HTML no está escrito así en ningún archivo: lo arma PHP con los datos de MySQL. Si cambiás el stock en el panel, la próxima vez que alguien abra Productos el HTML sale distinto.</p>
+ <div class="quiz" data-q="html"></div>
+</div></section>
+
+<section class="cap gut" id="css"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Capítulo 3</span><h2>CSS: el diseño</h2></div></div>
+ <p class="lead">Todo el aspecto de ASHAB sale de un solo archivo, <code>css/estilos.css</code>. Una regla CSS tiene un <b>selector</b> (a qué le aplica) y <b>declaraciones</b> (propiedad: valor).</p>
+ <figure class="code"><div class="file">ashab/css/estilos.css (principio)</div><pre><code class="language-css">:root { --verde: #1f4d3a; --oscuro: #173a2b; --dorado: #c9a227; --texto: #1b2a22;
+        --gris: #566259; --fondo: #ffffff; --suave: #f3f7f4; --linea: #dde7e0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--texto); background: var(--fondo); line-height: 1.6; }
+a { color: var(--verde); }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+main, .barra, .pie-contenido { max-width: 1080px; margin: 0 auto; padding: 0 20px; }</code></pre></figure>
+ <div class="tbl"><table>
+  <tr><th>Código</th><th>Qué hace</th></tr>
+  <tr><td><code>:root { --verde: #1f4d3a; }</code></td><td><b>Variables CSS</b>. Definimos los colores de la marca una vez y los usamos con <code>var(--verde)</code>. Cambiar el verde de todo el sitio es cambiar una línea.</td></tr>
+  <tr><td><code>* { box-sizing: border-box; }</code></td><td><code>*</code> selecciona todo. Hace que el ancho incluya el relleno y el borde: las cajas no se desbordan.</td></tr>
+  <tr><td><code>body { … }</code></td><td>Selector de etiqueta: letra Arial, color de texto y fondo para toda la página.</td></tr>
+  <tr><td><code>.tarjeta</code></td><td>Selector de <b>clase</b> (con punto): todo lo que tenga <code>class="tarjeta"</code>.</td></tr>
+  <tr><td><code>#abrir-menu</code></td><td>Selector de <b>id</b> (con numeral): el único elemento con <code>id="abrir-menu"</code>.</td></tr>
+  <tr><td><code>clamp(2rem, 5vw, 3.2rem)</code></td><td>Tamaño que crece con la pantalla pero nunca baja de 2rem ni pasa de 3.2rem.</td></tr>
+  <tr><td><code>max-width: 1080px; margin: 0 auto;</code></td><td>El contenido no se estira más de 1080px y queda centrado.</td></tr>
+ </table></div>
+ <h3>Responsive: la misma página en la compu y en el celular</h3>
+ <div class="two">
+  <div><figure class="code"><div class="file">ashab/css/estilos.css (celular)</div><pre><code class="language-css">@media (max-width: 860px) {
+  .portada, .dos, .pie-contenido { grid-template-columns: 1fr; }   /* todo en una columna */
+  .hamburguesa { display: block; }                                  /* aparece el ☰ */
+  nav { display: none; width: 100%; flex-direction: column; }       /* el menú se esconde */
+  #abrir-menu:checked ~ nav { display: flex; }                      /* …salvo con el checkbox tildado */
+}</code></pre></figure></div>
+  <div>
+   <p><code>@media (max-width: 860px)</code> significa: «estas reglas valen sólo si la pantalla mide 860px o menos». Ahí pasamos todo a una columna, mostramos el ☰ y escondemos el menú.</p>
+   <p>La línea clave es <code>#abrir-menu:checked ~ nav</code>: <code>:checked</code> es «el checkbox está tildado» y <code>~</code> es «un hermano que viene después». Traducido: si el checkbox está tildado, mostrá el nav.</p>
+   <div class="lab"><h4>Probalo: el menú de ASHAB</h4><div class="sub">Este menú usa exactamente la misma técnica. Tocá el ☰.</div>
+    <div class="menu-demo"><div class="mbar"><b>ASHAB</b><input type="checkbox" id="demo-menu"><label for="demo-menu" aria-label="Abrir menú">☰</label><nav><a href="#css">Inicio</a><a href="#css">Productos</a><a href="#css">Contacto</a><a href="#css">Ingresar</a></nav></div></div>
+   </div>
+  </div>
+ </div>
+ <h3>Grilla de productos</h3>
+ <p>La grilla de tarjetas usa <code>display: grid</code> con <code>grid-template-columns: repeat(auto-fit, minmax(…, 1fr))</code>: «poné tantas columnas como entren, cada una de un mínimo de ancho, y repartí el resto en partes iguales (<code>1fr</code>)». Por eso en la compu se ven 4 yerbas en fila y en el celular una debajo de la otra, sin escribir reglas aparte.</p>
+ <div class="lab"><h4>Probalo: cambiá el ancho de la grilla</h4><div class="sub">Mové el control y mirá cómo las tarjetas se acomodan solas (mínimo 150px cada una).</div>
+  <div class="row"><label class="f">Ancho de la caja: <span id="gw">100%</span><input type="range" id="gridw" min="30" max="100" value="100"></label></div>
+  <div class="gridbox" id="gridbox"><div>Tradicional</div><div>Suave</div><div>Serrana</div><div>Premium</div></div>
+ </div>
+ <div class="quiz" data-q="css"></div>
+</div></section>
+
+<section class="cap gut" id="php"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Capítulo 4</span><h2>PHP: lo básico del lenguaje</h2></div></div>
+ <p class="lead">PHP corre en el servidor y su trabajo es <b>generar HTML</b>. Todo lo que está entre <code>&lt;?php</code> y <code>?&gt;</code> se ejecuta; lo que está afuera se manda tal cual al navegador.</p>
+ <h3>Variables, textos y números</h3>
+ <div class="two">
+  <div>
+   <ul>
+    <li>Las variables empiezan con <code>$</code>: <code>$titulo = 'Productos';</code>. No se declara el tipo: PHP lo deduce.</li>
+    <li>Cada instrucción termina en <code>;</code>. Olvidarlo es el error más común.</li>
+    <li>Los textos (strings) van entre comillas. Se <b>unen con punto</b>: <code>'Hola ' . $nombre</code>. <code>.=</code> agrega al final: <code>$mensaje .= ' Soy Juan';</code></li>
+    <li>Comentarios: <code>// una línea</code> o <code>/* varias */</code>. PHP los ignora.</li>
+    <li><b>Constantes</b>: <code>const WHATSAPP = '5491133486017';</code>. Sin <code>$</code> y no cambian nunca. Las usamos para los datos del negocio.</li>
+    <li><b>Conversiones (casts)</b>: <code>(int)</code>, <code>(float)</code>, <code>(string)</code>. <code>(int)'12abc'</code> da <code>12</code>; <code>(int)'hola'</code> da <code>0</code>.</li>
+   </ul>
+  </div>
+  <div>
+   <p><b>Dos formas de mostrar algo:</b></p>
+   <p><code>&lt;?php echo $p['nombre']; ?&gt;</code> y su versión corta <code>&lt;?= $p['nombre'] ?&gt;</code>. En el proyecto usamos la corta dentro del HTML porque se lee mejor.</p>
+   <p><b>Comparar:</b> <code>==</code> compara el valor convirtiendo tipos; <code>===</code> compara valor <b>y</b> tipo. <code>'5' == 5</code> es verdadero, <code>'5' === 5</code> es falso. En el proyecto usamos <code>===</code> casi siempre porque no da sorpresas.</p>
+   <p><b>Lógica:</b> <code>&amp;&amp;</code> (y), <code>||</code> (o), <code>!</code> (no). <code>!$usuario</code> se lee «no hay usuario».</p>
+  </div>
+ </div>
+ <h3>Arrays</h3>
+ <p>Un array guarda varios valores. Hay dos clases y el proyecto usa las dos:</p>
+ <div class="tbl"><table>
+  <tr><th>Tipo</th><th>Ejemplo</th><th>Cómo se lee un valor</th></tr>
+  <tr><td>Indexado (posiciones 0, 1, 2…)</td><td><code>[$nombre, $email, $hash, $rol]</code> (lo que le pasamos a <code>execute</code>)</td><td><code>$a[0]</code></td></tr>
+  <tr><td>Asociativo (clave =&gt; valor)</td><td><code>['id' =&gt; 3, 'nombre' =&gt; 'Almacén Demo', 'rol' =&gt; 'cliente']</code></td><td><code>$yo['nombre']</code></td></tr>
+ </table></div>
+ <p>Cada fila que devuelve MySQL es un array asociativo (por <code>FETCH_ASSOC</code>): <code>$p['precio_publico']</code>. <code>fetchAll()</code> devuelve un array de esas filas.</p>
+ <h3>Decisiones: if, elseif, else, ternario y ??</h3>
+ <ul>
+  <li><code>if (…) { } elseif (…) { } else { }</code>: se ejecuta la primera rama verdadera y las demás se saltean. Así encadenamos las validaciones del registro.</li>
+  <li><b>Ternario</b> <code>condición ? siDa : siNo</code>: un if de una línea. <code>$nombre === $activa ? 'activa' : ''</code> pone la clase sólo en la página actual.</li>
+  <li><b>Fusión de null</b> <code>??</code>: <code>$_POST['email'] ?? ''</code> significa «si existe, usalo; si no, usá <code>''</code>». Evita el aviso «Undefined index».</li>
+  <li>En plantillas se usa la sintaxis alternativa <code>if (…): … else: … endif;</code>, más fácil de leer mezclada con HTML.</li>
+ </ul>
+ <h3>Bucles: foreach</h3>
+ <figure class="code"><div class="file">ashab/productos.php (resumido)</div><pre><code class="language-php">&lt;?php
+require &#x27;inc/config.php&#x27;;
+require &#x27;inc/conexion.php&#x27;;
+$titulo = &#x27;Productos&#x27;;
+$activa = &#x27;Productos&#x27;;
+$yo = usuario_actual(); // null si no inició sesión
+
+$productos = $db-&gt;query(&#x27;SELECT * FROM productos WHERE activo = 1 ORDER BY id&#x27;)-&gt;fetchAll();
+
+require &#x27;inc/cabecera.php&#x27;;
+?&gt;
+&lt;h1&gt;Productos&lt;/h1&gt;
+&lt;div class=&quot;grilla&quot;&gt;
+&lt;?php foreach ($productos as $p): ?&gt;
+  &lt;?php
+    $mensaje = &#x27;Hola ASHAB, quiero pedir &#x27; . $p[&#x27;nombre&#x27;] . &#x27; (&#x27; . $p[&#x27;presentacion&#x27;] . &#x27;).&#x27;;
+    if ($yo) $mensaje .= &#x27; Soy &#x27; . $yo[&#x27;nombre&#x27;] . &#x27; (&#x27; . $yo[&#x27;email&#x27;] . &#x27;).&#x27;;
+  ?&gt;
+  &lt;article class=&quot;tarjeta producto&quot;&gt;
+    &lt;h3&gt;&lt;?= h($p[&#x27;nombre&#x27;]) ?&gt;&lt;/h3&gt;
+    &lt;p class=&quot;precio&quot;&gt;Al público: &lt;?= pesos($p[&#x27;precio_publico&#x27;]) ?&gt;&lt;/p&gt;
+    &lt;p class=&quot;precio&quot;&gt;Por mayor: &lt;?= pesos($p[&#x27;precio_mayorista_kg&#x27;]) ?&gt; / kg&lt;/p&gt;
+    &lt;?php if ($p[&#x27;stock&#x27;] &gt; 0): ?&gt;
+      &lt;p&gt;&lt;small&gt;Stock: &lt;?= (int)$p[&#x27;stock&#x27;] ?&gt; cajas&lt;/small&gt;&lt;/p&gt;
+      &lt;a class=&quot;boton chico&quot; href=&quot;&lt;?= whatsapp($mensaje) ?&gt;&quot;&gt;Pedir por WhatsApp&lt;/a&gt;
+    &lt;?php else: ?&gt;
+      &lt;p class=&quot;sin-stock&quot;&gt;Sin stock por ahora&lt;/p&gt;
+    &lt;?php endif; ?&gt;
+  &lt;/article&gt;
+&lt;?php endforeach; ?&gt;
+&lt;/div&gt;
+&lt;?php require &#x27;inc/pie.php&#x27;; ?&gt;</code></pre></figure>
+ <p><code>foreach ($productos as $p)</code> recorre el array: en cada vuelta <code>$p</code> es una yerba. Con 4 yerbas en la base, el HTML de la tarjeta se repite 4 veces. Con la forma <code>foreach ($menu as $archivo =&gt; $nombre)</code> obtenemos clave y valor:</p>
+ <figure class="code"><div class="file">ashab/inc/cabecera.php</div><pre><code class="language-php">&lt;nav&gt;
+  &lt;?php foreach ($menu as $archivo =&gt; $nombre): ?&gt;
+    &lt;a href=&quot;&lt;?= $archivo ?&gt;&quot; class=&quot;&lt;?= $nombre === $activa ? &#x27;activa&#x27; : &#x27;&#x27; ?&gt;&quot;&gt;&lt;?= $nombre ?&gt;&lt;/a&gt;
+  &lt;?php endforeach; ?&gt;
+  &lt;?php if ($yo): ?&gt;
+    &lt;?php if (es_admin()): ?&gt;&lt;a href=&quot;admin.php&quot;&gt;Administrar&lt;/a&gt;&lt;?php endif; ?&gt;
+    &lt;span class=&quot;hola&quot;&gt;Hola, &lt;?= h($yo[&#x27;nombre&#x27;]) ?&gt;&lt;/span&gt;
+    &lt;a href=&quot;salir.php&quot;&gt;Salir&lt;/a&gt;
+  &lt;?php else: ?&gt;
+    &lt;a href=&quot;login.php&quot;&gt;Ingresar&lt;/a&gt;
+  &lt;?php endif; ?&gt;
+&lt;/nav&gt;</code></pre></figure>
+ <h3>Funciones</h3>
+ <p>Una función es un bloque con nombre que recibe datos (parámetros) y devuelve un resultado con <code>return</code>. Escribimos las que se usan en todas las páginas en <code>inc/config.php</code>:</p>
+ <figure class="code"><div class="file">ashab/inc/config.php</div><pre><code class="language-php">&lt;?php
+// Datos del negocio y funciones chicas que usan todas las páginas.
+session_start(); // abre la sesión: así el sitio recuerda quién inició sesión entre una página y otra
+
+const MARCA    = &#x27;ASHAB&#x27;;
+const WHATSAPP = &#x27;5491133486017&#x27;; // número de atención al cliente (sin + ni espacios)
+const ADMIN_EMAIL = &#x27;dueno@ejemplo.com&#x27;; // en el proyecto real está tu email
+
+// Escapa el texto antes de mostrarlo en la página (evita que se inyecte HTML).
+function h($texto) {
+    return htmlspecialchars((string)$texto, ENT_QUOTES, &#x27;UTF-8&#x27;);
+}
+
+// 7500 -&gt; &quot;$ 7.500&quot;
+function pesos($numero) {
+    return &#x27;$ &#x27; . number_format((float)$numero, 0, &#x27;,&#x27;, &#x27;.&#x27;);
+}
+
+// Arma el enlace de WhatsApp. Si se pasa un texto, el mensaje aparece ya escrito.
+function whatsapp($texto = &#x27;&#x27;) {
+    $enlace = &#x27;https://wa.me/&#x27; . WHATSAPP;
+    if ($texto !== &#x27;&#x27;) $enlace .= &#x27;?text=&#x27; . rawurlencode($texto);
+    return $enlace;
+}
+
+// Devuelve el usuario que inició sesión o null si nadie inició sesión.
+function usuario_actual() {
+    return $_SESSION[&#x27;usuario&#x27;] ?? null;
+}
+
+// true si el usuario que inició sesión es el administrador (el dueño de ASHAB).
+function es_admin() {
+    $yo = usuario_actual();
+    return $yo &amp;&amp; ($yo[&#x27;rol&#x27;] ?? &#x27;&#x27;) === &#x27;admin&#x27;;
+}</code></pre></figure>
+ <p><code>function whatsapp($texto = '')</code>: el <code>= ''</code> es un <b>valor por defecto</b>; si llamás <code>whatsapp()</code> sin nada, <code>$texto</code> vale <code>''</code>. <code>require 'inc/config.php'</code> trae ese archivo a la página; si no existe, PHP corta con error (<code>include</code> sólo avisaría). <code>require_once</code> (Berasoft) lo incluye una sola vez aunque se pida dos.</p>
+ <div class="lab"><h4>Laboratorio: las funciones de config.php</h4><div class="sub">Estas tres funciones hacen en esta página lo mismo que en PHP. Escribí y mirá el resultado.</div>
+  <div class="row"><label class="f">Texto para <code>h()</code><input type="text" id="lab-h" value="Yerba <b>gratis</b> & 'mate'"></label></div>
+  <div class="out" id="out-h"></div>
+  <div class="row" style="margin-top:14px"><label class="f">Número para <code>pesos()</code><input type="number" id="lab-p" value="1234567.6" step="any"></label></div>
+  <div class="out" id="out-p"></div>
+  <div class="row" style="margin-top:14px"><label class="f">Yerba para <code>whatsapp()</code><input type="text" id="lab-w" value="ASHAB Suave"></label><label style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;padding-bottom:10px"><input type="checkbox" id="lab-ws" checked> Con sesión iniciada</label></div>
+  <div class="out" id="out-w"></div>
+ </div>
+ <div class="quiz" data-q="php"></div>
+</div></section>
+
+<section class="cap gut" id="formularios"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Capítulo 5</span><h2>PHP con formularios: el registro</h2></div></div>
+ <p class="lead">Una sola página muestra el formulario y lo procesa. La pregunta que hace la diferencia: <code>$_SERVER['REQUEST_METHOD'] === 'POST'</code>, «¿me están mandando datos o sólo quieren ver la página?».</p>
+ <figure class="code"><div class="file">ashab/registro.php</div><pre><code class="language-php">if ($_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;) {          // el formulario se envió
+    $nombre     = trim($_POST[&#x27;nombre&#x27;] ?? &#x27;&#x27;);
+    $email      = trim($_POST[&#x27;email&#x27;] ?? &#x27;&#x27;);
+    $contrasena = $_POST[&#x27;contrasena&#x27;] ?? &#x27;&#x27;;
+    $confirmar  = $_POST[&#x27;confirmar&#x27;] ?? &#x27;&#x27;;
+
+    // Validaciones: si algo falla, se vuelve a mostrar el formulario con el motivo
+    if ($nombre === &#x27;&#x27; || $email === &#x27;&#x27; || $contrasena === &#x27;&#x27;) $error = &#x27;Completá todos los campos.&#x27;;
+    elseif (!filter_var($email, FILTER_VALIDATE_EMAIL))         $error = &#x27;El email no es válido.&#x27;;
+    elseif (strlen($contrasena) &lt; 6)                           $error = &#x27;La contraseña debe tener al menos 6 caracteres.&#x27;;
+    elseif ($contrasena !== $confirmar)                        $error = &#x27;Las contraseñas no coinciden.&#x27;;
+    else {
+        try {
+            $rol = strtolower($email) === ADMIN_EMAIL ? &#x27;admin&#x27; : &#x27;cliente&#x27;;
+            $consulta = $db-&gt;prepare(&#x27;INSERT INTO usuarios (nombre, email, contrasena, rol, fecha_registro) VALUES (?, ?, ?, ?, NOW())&#x27;);
+            $consulta-&gt;execute([$nombre, $email, password_hash($contrasena, PASSWORD_DEFAULT), $rol]);
+            header(&#x27;Location: login.php?registrado=1&#x27;);  // cuenta creada: va al inicio de sesión
+            exit;
+        } catch (PDOException $e) {
+            // Código 23000 = se repitió un valor UNIQUE: ese email ya está registrado
+            if ($e-&gt;getCode() == 23000) $error = &#x27;Ya existe una cuenta con ese email.&#x27;;
+            else throw $e;
+        }
+    }
+}</code></pre></figure>
+ <div class="tbl"><table>
+  <tr><th>Pieza</th><th>Qué hace</th></tr>
+  <tr><td><code>$_POST</code></td><td>Array con lo que mandó el formulario. Las claves son los <code>name</code> de los inputs.</td></tr>
+  <tr><td><code>trim()</code></td><td>Saca espacios al principio y al final. <code>'  ana@x.com '</code> → <code>'ana@x.com'</code>. A la contraseña no se lo aplicamos: un espacio puede ser parte de ella.</td></tr>
+  <tr><td><code>filter_var($email, FILTER_VALIDATE_EMAIL)</code></td><td>Devuelve el email si tiene formato válido, o <code>false</code>.</td></tr>
+  <tr><td><code>strlen()</code></td><td>Cantidad de caracteres (en realidad bytes). Pedimos mínimo 6.</td></tr>
+  <tr><td><code>strtolower()</code></td><td>Pasa a minúsculas, para que <code>Dueno@Ejemplo.com</code> también sea admin.</td></tr>
+  <tr><td><code>header('Location: …'); exit;</code></td><td>Redirige a otra página. El <code>exit</code> corta el archivo ahí: sin él, PHP seguiría ejecutando lo de abajo.</td></tr>
+  <tr><td><code>try { } catch (PDOException $e) { }</code></td><td>Intenta el INSERT; si MySQL rechaza (email repetido → código 23000), muestra un mensaje en vez de romper la página.</td></tr>
+  <tr><td><code>$_GET['registrado']</code></td><td>Los datos que vienen en la dirección (<code>login.php?registrado=1</code>). <code>isset()</code> pregunta si existe.</td></tr>
+ </table></div>
+ <p>Este patrón se llama <b>Post/Redirect/Get</b>: después de guardar, redirigimos. Si el usuario aprieta F5 en <code>login.php</code>, no se vuelve a mandar el registro.</p>
+ <div class="lab"><h4>Laboratorio: las validaciones del registro</h4><div class="sub">Simula la cadena de <code>if / elseif</code> de <code>registro.php</code>. Probá dejar campos vacíos, un email sin @ o contraseñas distintas.</div>
+  <div class="row"><label class="f">Nombre o comercio<input type="text" id="r-n" value="Almacén Don Pepe"></label><label class="f">Email<input type="text" id="r-e" value="pepe@almacen"></label></div>
+  <div class="row"><label class="f">Contraseña<input type="text" id="r-c" value="mate123"></label><label class="f">Repetir contraseña<input type="text" id="r-k" value="mate123"></label><button id="r-go">Crear cuenta</button></div>
+  <div class="out" id="out-r"></div>
+ </div>
+ <div class="quiz" data-q="formularios"></div>
+</div></section>
+
+<section class="cap gut" id="sesiones"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Capítulo 6</span><h2>Sesiones, contraseñas e inicio de sesión</h2></div></div>
+ <p class="lead">HTTP no tiene memoria: cada página que pedís es un pedido nuevo. La <b>sesión</b> es cómo el sitio recuerda que ya ingresaste.</p>
+ <div class="two">
+  <div>
+   <h3 style="margin-top:0">Cómo funciona una sesión</h3>
+   <ol>
+    <li><code>session_start()</code> (primera línea de <code>config.php</code>) busca la cookie <code>PHPSESSID</code> del navegador. Si no hay, crea una con un código al azar.</li>
+    <li>PHP guarda en el <b>servidor</b> un archivo con los datos de esa sesión.</li>
+    <li><code>$_SESSION</code> es un array que se lee y escribe como cualquier otro, pero <b>sobrevive</b> entre páginas.</li>
+    <li>En el login guardamos <code>$_SESSION['usuario'] = [id, nombre, email, rol]</code>. Desde ahí, en cualquier página, <code>usuario_actual()</code> lo devuelve.</li>
+   </ol>
+   <p>El navegador sólo tiene el código de la cookie, no los datos. Por eso el cliente no puede cambiarse el rol a «admin».</p>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Contraseñas: hash, nunca texto</h3>
+   <p><code>password_hash('ashab123', PASSWORD_DEFAULT)</code> genera algo como <code>$2y$10$ydpVB3l8…</code>. Es un <b>hash bcrypt</b>: va en un solo sentido, no se puede «desencriptar». Además lleva una <b>sal</b> al azar, así dos usuarios con la misma contraseña tienen hashes distintos.</p>
+   <p>Para ingresar no se desencripta nada: <code>password_verify('ashab123', $hash)</code> vuelve a calcular y compara. Devuelve <code>true</code> o <code>false</code>.</p>
+   <p>Partes del hash: <code>$2y$</code> = bcrypt, <code>10</code> = costo (cuánto tarda, frena a quien prueba millones de claves), y después sal + resultado. Por eso la columna es <code>VARCHAR(255)</code>.</p>
+  </div>
+ </div>
+ <figure class="code"><div class="file">ashab/login.php</div><pre><code class="language-php">if ($_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;) {
+    $email      = trim($_POST[&#x27;email&#x27;] ?? &#x27;&#x27;);
+    $contrasena = $_POST[&#x27;contrasena&#x27;] ?? &#x27;&#x27;;
+
+    $consulta = $db-&gt;prepare(&#x27;SELECT id, nombre, email, contrasena, rol FROM usuarios WHERE email = ?&#x27;);
+    $consulta-&gt;execute([$email]);
+    $usuario = $consulta-&gt;fetch();                  // la fila del usuario, o false si no existe
+
+    // Mismo mensaje si falla el email o la contraseña: no se revela cuál de los dos está mal
+    if (!$usuario || !password_verify($contrasena, $usuario[&#x27;contrasena&#x27;])) {
+        $error = &#x27;Email o contraseña incorrectos.&#x27;;
+    } else {
+        session_regenerate_id(true);                // nuevo id de sesión: evita que alguien use uno robado
+        $_SESSION[&#x27;usuario&#x27;] = [&#x27;id&#x27; =&gt; $usuario[&#x27;id&#x27;], &#x27;nombre&#x27; =&gt; $usuario[&#x27;nombre&#x27;],
+                                &#x27;email&#x27; =&gt; $usuario[&#x27;email&#x27;], &#x27;rol&#x27; =&gt; $usuario[&#x27;rol&#x27;]];
+        header(&#x27;Location: &#x27; . ($usuario[&#x27;rol&#x27;] === &#x27;admin&#x27; ? &#x27;admin.php&#x27; : &#x27;productos.php&#x27;));
+        exit;
+    }
+}</code></pre></figure>
+ <ul>
+  <li><code>prepare(… WHERE email = ?)</code> + <code>execute([$email])</code>: busca al usuario sin pegar el email dentro del SQL.</li>
+  <li><code>fetch()</code> devuelve <b>una</b> fila o <code>false</code> si no hay ninguna.</li>
+  <li><code>!$usuario || !password_verify(…)</code>: si no existe <b>o</b> la contraseña no coincide, el mismo mensaje. Así nadie averigua qué emails están registrados.</li>
+  <li><code>session_regenerate_id(true)</code>: al ingresar cambia el código de sesión y borra el viejo. Protege contra la <b>fijación de sesión</b>.</li>
+  <li>La redirección con ternario: el admin va a <code>admin.php</code>, el cliente a <code>productos.php</code>.</li>
+ </ul>
+ <div class="lab"><h4>Laboratorio: simulador de login</h4><div class="sub">Usuarios cargados: <code>demo@ashab.com</code> / <code>ashab123</code> (cliente) y <code>dueno@ejemplo.com</code> / <code>yerba2026</code> (admin, en tu base es tu email). Mirá paso a paso lo que hace <code>login.php</code>.</div>
+  <div class="row"><label class="f">Email<input type="text" id="l-e" value="demo@ashab.com"></label><label class="f">Contraseña<input type="text" id="l-c" value="ashab123"></label><button id="l-go">Ingresar</button><button class="alt" id="l-out">Salir</button></div>
+  <div class="out" id="out-l"></div>
+ </div>
+ <h3>Cerrar sesión</h3>
+ <figure class="code"><div class="file">ashab/salir.php</div><pre><code class="language-php">&lt;?php
+// Cerrar sesión: borra los datos de la sesión y vuelve al inicio.
+require &#x27;inc/config.php&#x27;;
+$_SESSION = [];
+session_destroy();
+header(&#x27;Location: index.php&#x27;);
+exit;</code></pre></figure>
+ <p>Vaciamos el array con <code>$_SESSION = []</code>, destruimos la sesión del servidor con <code>session_destroy()</code> y volvemos al inicio.</p>
+ <div class="quiz" data-q="sesiones"></div>
+</div></section>
+
+<section class="cap gut" id="sql"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Capítulo 7</span><h2>SQL y MySQL: la base de datos</h2></div></div>
+ <p class="lead">MySQL guarda los datos en <b>tablas</b> (como planillas): cada <b>fila</b> es un registro (una yerba, un usuario) y cada <b>columna</b> un dato con un tipo fijo. SQL es el lenguaje para pedirle cosas.</p>
+ <figure class="code"><div class="file">ashab/database.sql</div><pre><code class="language-sql">CREATE DATABASE IF NOT EXISTS ashab CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ashab;
+
+DROP TABLE IF EXISTS productos;   -- si se importa dos veces, no se repiten las yerbas
+DROP TABLE IF EXISTS usuarios;
+
+CREATE TABLE productos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(80) NOT NULL,
+  descripcion VARCHAR(200) NOT NULL,
+  presentacion VARCHAR(60) NOT NULL,
+  precio_publico DECIMAL(10,2) NOT NULL,
+  precio_mayorista_kg DECIMAL(10,2) NOT NULL,
+  stock INT NOT NULL DEFAULT 0,       -- cajas disponibles (0 = sin stock)
+  activo TINYINT NOT NULL DEFAULT 1   -- 1 = se muestra en la página, 0 = oculto
+) ENGINE=InnoDB;
+
+CREATE TABLE usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL UNIQUE,   -- con este email se inicia sesión: no se puede repetir
+  contrasena VARCHAR(255) NOT NULL,     -- hash de la contraseña
+  rol ENUM(&#x27;cliente&#x27;,&#x27;admin&#x27;) NOT NULL DEFAULT &#x27;cliente&#x27;,
+  fecha_registro DATETIME NOT NULL
+) ENGINE=InnoDB;
+
+INSERT INTO productos (nombre, descripcion, presentacion, precio_publico, precio_mayorista_kg, stock) VALUES
+(&#x27;ASHAB Tradicional&#x27;, &#x27;Yerba mate con palo…&#x27;, &#x27;Paquete 1 kg · caja de 10 kg&#x27;, 7500, 5200, 50),
+(&#x27;ASHAB Suave&#x27;,       &#x27;Poco palo y molienda fina…&#x27;, &#x27;Paquete 500 g · caja de 10 kg&#x27;, 8200, 5600, 40),
+(&#x27;ASHAB Serrana&#x27;,     &#x27;Yerba compuesta con menta y boldo…&#x27;, &#x27;Paquete 500 g · caja de 10 kg&#x27;, 8600, 5900, 30),
+(&#x27;ASHAB Premium&#x27;,     &#x27;Hoja seleccionada…&#x27;, &#x27;Paquete 1 kg · caja de 12 kg&#x27;, 9800, 6800, 20);</code></pre></figure>
+ <div class="tbl"><table>
+  <tr><th>Parte</th><th>Qué significa</th><th>Por qué lo elegimos</th></tr>
+  <tr><td><code>INT AUTO_INCREMENT PRIMARY KEY</code></td><td>Número que MySQL pone solo (1, 2, 3…) y que identifica la fila. No se repite.</td><td>Para decir «la yerba 3» en el UPDATE y el DELETE.</td></tr>
+  <tr><td><code>VARCHAR(80)</code></td><td>Texto de hasta 80 caracteres.</td><td>Nombres y descripciones cortas.</td></tr>
+  <tr><td><code>DECIMAL(10,2)</code></td><td>Número exacto: 10 dígitos, 2 decimales.</td><td>Para plata. <code>FLOAT</code> redondea mal (0,1 + 0,2 ≠ 0,3).</td></tr>
+  <tr><td><code>TINYINT</code></td><td>Número chico (−128 a 127).</td><td><code>activo</code>: 1 visible, 0 oculto.</td></tr>
+  <tr><td><code>ENUM('cliente','admin')</code></td><td>Sólo acepta esos valores.</td><td>El rol no puede ser cualquier cosa.</td></tr>
+  <tr><td><code>DATETIME</code></td><td>Fecha y hora. <code>NOW()</code> es «ahora».</td><td>Cuándo se registró cada usuario.</td></tr>
+  <tr><td><code>NOT NULL</code> / <code>DEFAULT 0</code></td><td>Obligatorio / valor si no se indica.</td><td>Que ninguna yerba quede sin precio.</td></tr>
+  <tr><td><code>UNIQUE</code></td><td>No puede haber dos filas con el mismo valor.</td><td>Un email, una cuenta (error 23000).</td></tr>
+  <tr><td><code>utf8mb4</code></td><td>Juego de caracteres.</td><td>Tildes, ñ y emojis sin «Ã±».</td></tr>
+  <tr><td><code>ENGINE=InnoDB</code></td><td>Motor de almacenamiento.</td><td>El estándar: transacciones y claves.</td></tr>
+ </table></div>
+ <h3>CRUD: las cuatro operaciones</h3>
+ <div class="tbl"><table>
+  <tr><th>Letra</th><th>SQL</th><th>Dónde lo usa ASHAB</th></tr>
+  <tr><td>C · Create</td><td><code>INSERT INTO … VALUES (…)</code></td><td>Registro de usuario; «Agregar yerba» en el panel.</td></tr>
+  <tr><td>R · Read</td><td><code>SELECT … FROM … WHERE … ORDER BY …</code></td><td>Catálogo, login, listado del panel.</td></tr>
+  <tr><td>U · Update</td><td><code>UPDATE … SET … WHERE id = ?</code></td><td>Guardar precios, stock y visibilidad.</td></tr>
+  <tr><td>D · Delete</td><td><code>DELETE FROM … WHERE id = ?</code></td><td>Borrar una yerba o un usuario.</td></tr>
+ </table></div>
+ <div class="note"><p><b>Cuidado con el WHERE:</b> <code>UPDATE productos SET stock = 0</code> sin <code>WHERE</code> deja sin stock a <b>todas</b> las yerbas. Por eso siempre filtramos por <code>id</code>.</p></div>
+ <div class="lab"><h4>Laboratorio: consultá la tabla productos</h4><div class="sub">Una copia de la tabla vive en esta página. Tocá una consulta; las que modifican datos cambian la tabla de verdad (hasta que tocás Restaurar).</div>
+  <div class="qbtns" id="sqlbtns"></div>
+  <div class="out" id="sqlmsg" style="min-height:0;margin-bottom:10px"></div>
+  <div class="res" id="sqlres"></div>
+ </div>
+ <h3>¿Y phpMyAdmin?</h3>
+ <p>Es una página web que viene con XAMPP (<code>http://localhost/phpmyadmin</code>) para manejar MySQL sin escribir comandos. Ahí importamos <code>database.sql</code> (pestaña Importar) y podemos ver las tablas, el stock y los usuarios con sus hashes. Es la mejor forma de mostrar en la defensa que el registro guardó la cuenta.</p>
+ <div class="quiz" data-q="sql"></div>
+</div></section>
+
+<section class="cap gut" id="pdo"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Capítulo 8</span><h2>PDO: cómo PHP habla con MySQL</h2></div></div>
+ <p class="lead">PDO (PHP Data Objects) es la herramienta de PHP para conectarse a bases de datos. La conexión se arma una sola vez en <code>inc/conexion.php</code> y queda en la variable <code>$db</code>.</p>
+ <figure class="code"><div class="file">ashab/inc/conexion.php</div><pre><code class="language-php">&lt;?php
+$servidor = &#x27;localhost&#x27;;
+$base     = &#x27;ashab&#x27;;
+$usuario  = &#x27;root&#x27;;
+$clave    = &#x27;&#x27;;            // XAMPP viene sin contraseña
+
+try {
+    $db = new PDO(&quot;mysql:host=$servidor;dbname=$base;charset=utf8mb4&quot;, $usuario, $clave);
+    $db-&gt;setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);       // si una consulta falla, avisa
+    $db-&gt;setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);  // filas como arrays con nombre
+} catch (PDOException $e) {
+    http_response_code(500);
+    exit(&#x27;No se pudo conectar con la base de datos. Revisá que MySQL esté encendido en XAMPP…&#x27;);
+}</code></pre></figure>
+ <ul>
+  <li><code>new PDO(DSN, usuario, clave)</code>: el <b>DSN</b> dice qué motor (<code>mysql</code>), dónde (<code>localhost</code>), qué base (<code>ashab</code>) y qué juego de caracteres.</li>
+  <li><code>ERRMODE_EXCEPTION</code>: si una consulta falla, PDO lanza una excepción que podemos atrapar con <code>catch</code> (así detectamos el email repetido).</li>
+  <li><code>FETCH_ASSOC</code>: las filas vienen como <code>['nombre' =&gt; …]</code> y no con números.</li>
+  <li>El <code>catch</code>: si MySQL está apagado, en vez de un error feo mostramos qué revisar, con código HTTP 500.</li>
+  <li>La flecha <code>-&gt;</code> llama a un método de un objeto: <code>$db-&gt;prepare(…)</code>. <code>::</code> es para constantes de la clase: <code>PDO::FETCH_ASSOC</code>.</li>
+ </ul>
+ <h3>query o prepare</h3>
+ <div class="tbl"><table>
+  <tr><th>Método</th><th>Cuándo</th><th>Ejemplo del proyecto</th></tr>
+  <tr><td><code>$db-&gt;query($sql)</code></td><td>La consulta no lleva datos del usuario.</td><td><code>SELECT * FROM productos WHERE activo = 1 ORDER BY id</code></td></tr>
+  <tr><td><code>$db-&gt;prepare($sql)</code> + <code>-&gt;execute([…])</code></td><td>La consulta usa algo que escribió alguien.</td><td>Login, registro, UPDATE/INSERT/DELETE del panel.</td></tr>
+  <tr><td><code>-&gt;fetch()</code></td><td>Quiero una fila (o <code>false</code>).</td><td>Buscar el usuario por email.</td></tr>
+  <tr><td><code>-&gt;fetchAll()</code></td><td>Quiero todas las filas en un array.</td><td>El catálogo y la lista de usuarios.</td></tr>
+ </table></div>
+ <h3>Por qué los signos <code>?</code>: inyección SQL</h3>
+ <p>Si pegáramos el email dentro del SQL con punto, alguien podría escribir SQL en el formulario y cambiar la consulta. Con <code>prepare</code> la consulta viaja primero a MySQL con huecos <code>?</code>, y los datos viajan aparte: MySQL los trata siempre como <b>datos</b>, nunca como órdenes.</p>
+ <div class="lab"><h4>Laboratorio: mirá la diferencia</h4><div class="sub">Escribí un email. Probá con <code>' OR '1'='1</code> (el ataque clásico).</div>
+  <div class="row"><label class="f">Email que escribe el usuario<input type="text" id="inj" value="' OR '1'='1"></label></div>
+  <div class="out" id="out-inj"></div>
+ </div>
+ <div class="quiz" data-q="pdo"></div>
+</div></section>
+
+<section class="cap gut" id="admin"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Capítulo 9</span><h2>El panel del dueño: roles y CRUD completo</h2></div></div>
+ <p class="lead"><code>admin.php</code> junta todo lo anterior: sesión, roles, formularios, validaciones y las cuatro operaciones SQL.</p>
+ <div class="two">
+  <div><figure class="code"><div class="file">ashab/admin.php (primeras líneas)</div><pre><code class="language-php">&lt;?php
+require &#x27;inc/config.php&#x27;;
+require &#x27;inc/conexion.php&#x27;;
+
+if (!es_admin()) {                 // si no inició sesión como admin, no puede entrar
+    header(&#x27;Location: login.php&#x27;);
+    exit;
+}</code></pre></figure><p>El <b>guardia</b>: es lo primero del archivo. Si no sos admin, te manda al login antes de leer o tocar nada. No alcanza con esconder el enlace «Administrar» del menú: alguien podría escribir <code>admin.php</code> en la barra. La protección real es esta.</p></div>
+  <div><figure class="code"><div class="file">ashab/admin.php (un formulario por yerba)</div><pre><code class="language-php">&lt;form method=&quot;post&quot; class=&quot;tarjeta formulario&quot;&gt;
+  &lt;input type=&quot;hidden&quot; name=&quot;id&quot; value=&quot;&lt;?= (int)$p[&#x27;id&#x27;] ?&gt;&quot;&gt;     &lt;!-- viaja escondido: qué yerba es --&gt;
+  &lt;label&gt;Stock (cajas) &lt;input type=&quot;number&quot; name=&quot;stock&quot; min=&quot;0&quot; value=&quot;&lt;?= (int)$p[&#x27;stock&#x27;] ?&gt;&quot; required&gt;&lt;/label&gt;
+  &lt;label class=&quot;casilla&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;activo&quot; &lt;?= $p[&#x27;activo&#x27;] ? &#x27;checked&#x27; : &#x27;&#x27; ?&gt;&gt; Visible&lt;/label&gt;
+  &lt;button class=&quot;boton chico&quot; name=&quot;accion&quot; value=&quot;guardar&quot;&gt;Guardar&lt;/button&gt;
+  &lt;button class=&quot;boton chico rojo&quot; name=&quot;accion&quot; value=&quot;borrar&quot;&gt;Borrar&lt;/button&gt;
+&lt;/form&gt;</code></pre></figure><p>Cada yerba tiene su propio <code>&lt;form&gt;</code>. El <code>id</code> viaja en un <code>input type="hidden"</code>. Los dos botones tienen el mismo <code>name="accion"</code> con distinto <code>value</code>: PHP sabe cuál se tocó leyendo <code>$_POST['accion']</code>.</p></div>
+ </div>
+ <figure class="code"><div class="file">ashab/admin.php (lo que pasa al tocar un botón)</div><pre><code class="language-php">if ($_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;) {
+    $accion = $_POST[&#x27;accion&#x27;] ?? &#x27;&#x27;;          // qué botón se tocó: guardar, agregar, borrar…
+    $id     = (int)($_POST[&#x27;id&#x27;] ?? 0);
+
+    if ($accion === &#x27;guardar&#x27; || $accion === &#x27;agregar&#x27;) {
+        $nombre    = trim($_POST[&#x27;nombre&#x27;] ?? &#x27;&#x27;);
+        $publico   = (float)($_POST[&#x27;precio_publico&#x27;] ?? 0);
+        $mayorista = (float)($_POST[&#x27;precio_mayorista_kg&#x27;] ?? 0);
+        $stock     = (int)($_POST[&#x27;stock&#x27;] ?? 0);
+        $activo    = isset($_POST[&#x27;activo&#x27;]) ? 1 : 0;   // el checkbox solo llega si está marcado
+
+        if ($nombre === &#x27;&#x27; /* … */)              $error = &#x27;Completá nombre, descripción y presentación.&#x27;;
+        elseif ($publico &lt;= 0 || $mayorista &lt;= 0) $error = &#x27;Los precios tienen que ser mayores que cero.&#x27;;
+        elseif ($stock &lt; 0)                       $error = &#x27;El stock no puede ser negativo.&#x27;;
+        elseif ($accion === &#x27;guardar&#x27;) {
+            $db-&gt;prepare(&#x27;UPDATE productos SET nombre = ?, descripcion = ?, presentacion = ?, precio_publico = ?,
+                          precio_mayorista_kg = ?, stock = ?, activo = ? WHERE id = ?&#x27;)
+               -&gt;execute([$nombre, $descripcion, $presentacion, $publico, $mayorista, $stock, $activo, $id]);
+            $aviso = &#x27;Cambios guardados en &#x27; . $nombre . &#x27;.&#x27;;
+        } else {
+            $db-&gt;prepare(&#x27;INSERT INTO productos (nombre, descripcion, presentacion, precio_publico,
+                          precio_mayorista_kg, stock, activo) VALUES (?, ?, ?, ?, ?, ?, ?)&#x27;)
+               -&gt;execute([$nombre, $descripcion, $presentacion, $publico, $mayorista, $stock, $activo]);
+            $aviso = &#x27;Yerba agregada: &#x27; . $nombre . &#x27;.&#x27;;
+        }
+    } elseif ($accion === &#x27;borrar&#x27;) {
+        $db-&gt;prepare(&#x27;DELETE FROM productos WHERE id = ?&#x27;)-&gt;execute([$id]);
+    } elseif ($accion === &#x27;borrar_usuario&#x27; &amp;&amp; $id !== (int)usuario_actual()[&#x27;id&#x27;]) {   // no puede borrarse a sí mismo
+        $db-&gt;prepare(&#x27;DELETE FROM usuarios WHERE id = ?&#x27;)-&gt;execute([$id]);
+    }
+}</code></pre></figure>
+ <ul>
+  <li><code>(int)</code> y <code>(float)</code>: convierten lo que llega (siempre texto) a número antes de validar.</li>
+  <li><code>isset($_POST['activo']) ? 1 : 0</code>: un checkbox destildado <b>no se envía</b>; si no llegó, vale 0.</li>
+  <li><code>$id !== (int)usuario_actual()['id']</code>: el admin no puede borrarse a sí mismo y quedarse sin panel.</li>
+  <li><code>$db-&gt;prepare(…)-&gt;execute(…)</code> encadenado: prepara y ejecuta en una línea.</li>
+  <li>Ocultar (<code>activo = 0</code>) en vez de borrar: la yerba deja de verse en la página pero sus datos siguen.</li>
+ </ul>
+ <p><b>Cómo alguien se vuelve admin:</b> no hay botón. En <code>registro.php</code>, si el email es igual a la constante <code>ADMIN_EMAIL</code>, se guarda con <code>rol = 'admin'</code>. Todos los demás quedan como <code>cliente</code> (el <code>DEFAULT</code> de la tabla).</p>
+ <div class="quiz" data-q="admin"></div>
+</div></section>
+
+<section class="cap gut" id="seguridad"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Capítulo 10</span><h2>Seguridad: seis protecciones que podés nombrar</h2></div></div>
+ <p class="lead">Si te preguntan «¿es seguro?», respondé con estas seis, cada una con el archivo donde está.</p>
+ <div class="tbl"><table>
+  <tr><th>Riesgo</th><th>Qué sería</th><th>Cómo lo evitamos</th><th>Dónde</th></tr>
+  <tr><td><b>Inyección SQL</b></td><td>Escribir SQL en un formulario para saltear el login o borrar tablas.</td><td>Consultas preparadas con <code>?</code></td><td><code>login.php</code>, <code>registro.php</code>, <code>admin.php</code></td></tr>
+  <tr><td><b>XSS</b></td><td>Registrarse con nombre <code>&lt;script&gt;…</code> para que corra en la página de otros.</td><td><code>h()</code> = <code>htmlspecialchars</code> al mostrar</td><td><code>config.php</code>, todas las vistas</td></tr>
+  <tr><td><b>Robo de contraseñas</b></td><td>Que alguien vea la tabla usuarios.</td><td><code>password_hash</code> (bcrypt)</td><td><code>registro.php</code></td></tr>
+  <tr><td><b>Fijación de sesión</b></td><td>Usar un código de sesión conocido de antemano.</td><td><code>session_regenerate_id(true)</code></td><td><code>login.php</code></td></tr>
+  <tr><td><b>Acceso sin permiso</b></td><td>Escribir <code>admin.php</code> en la barra.</td><td>Guardia <code>if (!es_admin())</code></td><td><code>admin.php</code></td></tr>
+  <tr><td><b>Enumerar usuarios</b></td><td>Averiguar qué emails tienen cuenta.</td><td>Mismo mensaje para email o contraseña mal</td><td><code>login.php</code></td></tr>
+ </table></div>
+ <div class="note"><p><b>Si te preguntan qué le falta</b> (muestra que conocés los límites): token CSRF en los formularios del panel, HTTPS al publicarlo, límite de intentos de login y una contraseña para el usuario root de MySQL. Son mejoras para cuando el sitio salga de XAMPP a un hosting.</p></div>
+ <div class="quiz" data-q="seguridad"></div>
+</div></section>
+
+<section class="cap gut" id="archivos"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Capítulo 11</span><h2>Mapa del proyecto, archivo por archivo</h2></div></div>
+ <p class="lead">Si te dicen «abrí el archivo que hace tal cosa», este es el mapa. ASHAB tiene 423 líneas de PHP en total.</p>
+ <div class="files">
+  <div class="fcard"><b>inc/config.php</b><p>Abre la sesión, define constantes (marca, WhatsApp, ADMIN_EMAIL) y las funciones <code>h</code>, <code>pesos</code>, <code>whatsapp</code>, <code>usuario_actual</code>, <code>es_admin</code>.</p></div>
+  <div class="fcard"><b>inc/conexion.php</b><p>Conecta con MySQL por PDO y deja la conexión en <code>$db</code>. Si falla, error 500 con aviso.</p></div>
+  <div class="fcard"><b>inc/cabecera.php</b><p>Desde <code>&lt;!DOCTYPE&gt;</code> hasta <code>&lt;main&gt;</code>: menú con <code>foreach</code>, «Hola, nombre», enlace Administrar si es admin.</p></div>
+  <div class="fcard"><b>inc/pie.php</b><p>Cierra <code>&lt;main&gt;</code>, footer con contacto, cierra el HTML.</p></div>
+  <div class="fcard"><b>index.php</b><p>Inicio: portada, por qué ASHAB, cómo se pide.</p></div>
+  <div class="fcard"><b>productos.php</b><p>SELECT de yerbas activas y una tarjeta por cada una: precios, stock y WhatsApp con mensaje armado.</p></div>
+  <div class="fcard"><b>contacto.php</b><p>Datos de contacto y botón de WhatsApp.</p></div>
+  <div class="fcard"><b>registro.php</b><p>Valida, decide el rol, INSERT con hash, maneja email repetido.</p></div>
+  <div class="fcard"><b>login.php</b><p>SELECT por email, <code>password_verify</code>, guarda la sesión y redirige según rol.</p></div>
+  <div class="fcard"><b>salir.php</b><p>Vacía y destruye la sesión.</p></div>
+  <div class="fcard"><b>admin.php</b><p>Guardia de admin; UPDATE, INSERT, DELETE de yerbas; lista y borra usuarios.</p></div>
+  <div class="fcard"><b>database.sql</b><p>Crea la base, las dos tablas, las 4 yerbas y el usuario demo.</p></div>
+  <div class="fcard"><b>css/estilos.css</b><p>Variables de color, grilla, tarjetas, formularios, menú ☰ con <code>@media</code>.</p></div>
+ </div>
+ <h3>El orden de un archivo típico</h3>
+ <ol>
+  <li><code>require 'inc/config.php'</code> (sesión y funciones) y <code>require 'inc/conexion.php'</code> (base de datos).</li>
+  <li>Variables de la página: <code>$titulo</code>, <code>$activa</code>.</li>
+  <li>Lógica: si es POST, procesar; leer datos con SQL.</li>
+  <li><code>require 'inc/cabecera.php'</code>: recién acá se empieza a mandar HTML. Por eso los <code>header('Location')</code> van antes: después de mandar HTML ya no se puede redirigir.</li>
+  <li>El HTML de la página con <code>&lt;?= ?&gt;</code> y <code>foreach</code>.</li>
+  <li><code>require 'inc/pie.php'</code>.</li>
+ </ol>
+ <div class="quiz" data-q="archivos"></div>
+</div></section>
+
+<section class="cap gut" id="berasoft"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Capítulo 12</span><h2>Berasoft: el mismo PHP, sin base de datos</h2></div></div>
+ <p class="lead">El sitio de la consultora es institucional: servicios, trabajos, nosotros y contacto. Tiene login para el socio, pero como hay una sola cuenta no hace falta MySQL.</p>
+ <div class="two">
+  <div><figure class="code"><div class="file">berasoft/inc/datos.php</div><pre><code class="language-php">&lt;?php
+if (session_status() === PHP_SESSION_NONE) session_start(); // abre la sesión (una sola vez)
+
+const EMPRESA   = &#x27;Berasoft S.R.L.&#x27;;
+const URL_ASHAB = &#x27;http://localhost/ashab/&#x27;;
+
+// La web no tiene base de datos: la contraseña se guarda como hash. Contraseña: berasoft2026
+const ADMIN_EMAIL = &#x27;dueno@ejemplo.com&#x27;;  // en el proyecto real está tu email
+const ADMIN_HASH  = &#x27;$2y$10$ocY7Fmr5tH699YFcBsvLGOhqPCBxcRZWK15VAMJ0uwtkauezk8Una&#x27;;
+
+// Servicios: nombre =&gt; [descripción, precio de referencia]
+const SERVICIOS = [
+    &#x27;Sitios web&#x27;              =&gt; [&#x27;Página para tu comercio o profesión…&#x27;, &#x27;desde $ 350.000&#x27;],
+    &#x27;Ventas y pedidos online&#x27; =&gt; [&#x27;Catálogo con productos y precios en MySQL…&#x27;, &#x27;desde $ 5.000.000&#x27;],
+    &#x27;Tiendas online&#x27;          =&gt; [&#x27;Catálogo con fotos y precios…&#x27;, &#x27;desde $ 600.000&#x27;],
+    &#x27;Hosting y mantenimiento&#x27; =&gt; [&#x27;Dominio, publicación, copias de seguridad…&#x27;, &#x27;$ 35.000 por mes&#x27;],
+];
+
+function logueado() {
+    return !empty($_SESSION[&#x27;admin&#x27;]);
+}</code></pre></figure></div>
+  <div>
+   <figure class="code"><div class="file">berasoft/login.php</div><pre><code class="language-php">if ($_SERVER[&#x27;REQUEST_METHOD&#x27;] === &#x27;POST&#x27;) {
+    $email      = trim($_POST[&#x27;email&#x27;] ?? &#x27;&#x27;);
+    $contrasena = $_POST[&#x27;contrasena&#x27;] ?? &#x27;&#x27;;
+
+    if ($email === ADMIN_EMAIL &amp;&amp; password_verify($contrasena, ADMIN_HASH)) {
+        session_regenerate_id(true);
+        $_SESSION[&#x27;admin&#x27;] = true;
+        header(&#x27;Location: panel.php&#x27;);
+        exit;
+    }
+    $error = &#x27;Email o contraseña incorrectos.&#x27;;
+}</code></pre></figure>
+   <ul>
+    <li>La cuenta está en constantes: <code>ADMIN_EMAIL</code> y <code>ADMIN_HASH</code> (el hash de <code>berasoft2026</code>). Se compara con <code>===</code> y <code>password_verify</code>.</li>
+    <li>En la sesión sólo guarda <code>$_SESSION['admin'] = true</code>. <code>logueado()</code> usa <code>!empty()</code>: verdadero si existe y no está vacío.</li>
+    <li><code>session_status() === PHP_SESSION_NONE</code>: abre la sesión sólo si no estaba abierta.</li>
+    <li><code>SERVICIOS</code> es un array constante de arrays. En el panel se recorre con <b>desestructuración</b>:</li>
+   </ul>
+   <figure class="code"><div class="file">berasoft/panel.php</div><pre><code class="language-php">&lt;?php foreach (SERVICIOS as $nombre =&gt; [$detalle, $precio]): ?&gt;
+  &lt;tr&gt;&lt;td&gt;&lt;?= h($nombre) ?&gt;&lt;/td&gt;&lt;td&gt;&lt;?= h($precio) ?&gt;&lt;/td&gt;&lt;/tr&gt;
+&lt;?php endforeach; ?&gt;</code></pre></figure>
+  </div>
+ </div>
+ <div class="note"><p><b>Si preguntan por qué uno tiene base de datos y el otro no:</b> ASHAB necesita que el dueño cambie precios y stock y que los clientes se registren; eso es información que cambia. Berasoft tiene datos fijos y un solo usuario, así que alcanza con constantes. Usar la herramienta justa también es parte del diseño.</p></div>
+ <div class="quiz" data-q="berasoft"></div>
+</div></section>
+
+<section class="cap gut" id="examen"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Examen</span><h2>Examen final</h2></div></div>
+ <p class="lead">Mezcla de todo, con código del proyecto. Hacelo sin mirar arriba. Si sacás 16 de 20 o más, estás para defender.</p>
+ <div class="quiz" data-q="examen"></div>
+</div></section>
+
+<section class="cap gut" id="defensa"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Defensa</span><h2>Preguntas de defensa con respuesta modelo</h2></div></div>
+ <p class="lead">Leé la pregunta, contestala en voz alta y recién después abrí la respuesta.</p>
+ <div id="dq"></div>
+</div></section>
+
+<section class="cap gut" id="glosario"><div class="wrap">
+ <div class="caphead"><div><span class="tag">Glosario</span><h2>Palabras que tenés que poder explicar</h2></div></div>
+ <dl class="gl" id="gl"></dl>
+</div></section>
+
+</main>
+<footer class="gut"><div class="wrap">Página de estudio de Berasoft S.R.L. para el proyecto ASHAB · E.E.S.T. N°4 Berazategui. Los fragmentos son del repositorio; el email real del dueño se reemplazó por <code>dueno@ejemplo.com</code>.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup-templating.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- banco de preguntas ----------
+// o = opciones, a = índice correcto, e = explicación, c = código (opcional), l = lenguaje del código
+const Q = {
+viaje: [
+ {q:'¿Qué recibe el navegador cuando abre productos.php?', o:['El archivo productos.php con el código PHP','Sólo el HTML (y el CSS) que PHP generó','La tabla productos de MySQL','Un archivo SQL'], a:1, e:'PHP se ejecuta en el servidor. Al navegador sólo llega el resultado: HTML.'},
+ {q:'¿Qué programa de XAMPP recibe el pedido del navegador?', o:['MySQL','phpMyAdmin','Apache','Perl'], a:2, e:'Apache es el servidor web. Si el archivo es .php se lo pasa a PHP.'},
+ {q:'Al enviar el formulario de registro, ¿qué tipo de petición se hace?', o:['GET','POST','SELECT','PUT'], a:1, e:'El formulario tiene method="post": los datos viajan en el cuerpo de la petición.'},
+ {q:'Si MySQL está apagado, ¿qué código HTTP devuelve ASHAB?', o:['200','302','404','500'], a:3, e:'En conexion.php: http_response_code(500) dentro del catch.'},
+ {q:'¿Qué significa localhost?', o:['El hosting de Vercel','Esta misma computadora','La base de datos','La red de la escuela'], a:1, e:'localhost apunta a la propia máquina, donde corre XAMPP.'}
+],
+html: [
+ {q:'¿Qué atributo hace que el valor de un input llegue a PHP como $_POST[\'email\']?', o:['id="email"','class="email"','name="email"','type="email"'], a:2, e:'Las claves de $_POST son los name. Sin name el dato no viaja.'},
+ {q:'¿Por qué los formularios de login y registro no tienen atributo action?', o:['Es un error','Porque se envían a la misma página, que los procesa','Porque usan JavaScript','Porque HTML5 no lo permite'], a:1, e:'Sin action, el form se envía a la misma URL. login.php muestra y procesa.'},
+ {q:'¿Qué etiqueta usamos para cada tarjeta de yerba?', o:['<div>','<article>','<section>','<aside>'], a:1, e:'<article> = una pieza independiente. Es una etiqueta semántica.'},
+ {q:'En el menú, ¿qué une el ☰ con el checkbox?', o:['El href','El for del label igual al id del input','Un script','El name'], a:1, e:'label for="abrir-menu" + input id="abrir-menu": tocar el label tilda el checkbox.'},
+ {q:'required y type="email" en un input, ¿alcanzan como seguridad?', o:['Sí, el navegador no deja mandar nada mal','No: se pueden saltear; PHP vuelve a validar','Sí, si el form es POST','Sólo en celulares'], a:1, e:'La validación del navegador es comodidad. La que vale es la de PHP (filter_var, strlen…).'},
+ {t:1, q:'Completá: la etiqueta que contiene el menú de navegación es <___>', a:['nav'], e:'<nav> agrupa los enlaces del menú.'}
+],
+css: [
+ {q:'¿Qué selecciona .tarjeta?', o:['La etiqueta <tarjeta>','Los elementos con class="tarjeta"','El elemento con id="tarjeta"','Nada, está mal escrito'], a:1, e:'Punto = clase. Numeral (#) = id.'},
+ {q:'¿Qué hace var(--verde)?', o:['Crea un color al azar','Usa el valor de la variable --verde definida en :root','Pinta todo de verde','Es un error'], a:1, e:'Las variables CSS se definen en :root y se usan con var().'},
+ {q:'¿Cuándo se aplican las reglas dentro de @media (max-width: 860px)?', o:['Siempre','Cuando la pantalla mide 860px o menos','Cuando mide más de 860px','Sólo al imprimir'], a:1, e:'max-width = «hasta». Es la vista de celular/tablet.'},
+ {q:'#abrir-menu:checked ~ nav significa…', o:['Si el nav está tildado, mostrar el checkbox','Si el checkbox está tildado, el nav que le sigue','Todos los nav','El primer hijo del nav'], a:1, e:':checked = tildado; ~ = hermano posterior.'},
+ {q:'repeat(auto-fit, minmax(220px, 1fr)) en grid…', o:['Siempre 4 columnas','Tantas columnas como entren, de al menos 220px','Una sola columna de 220px','Columnas de 1px'], a:1, e:'Por eso la grilla se adapta sola del celular a la compu.'},
+ {t:1, q:'Completá: para que el ancho incluya padding y borde se usa box-sizing: ______', a:['border-box'], e:'* { box-sizing: border-box; } al principio de estilos.css.'}
+],
+php: [
+ {q:'¿Qué muestra este código?', c:"$nombre = 'Suave';\necho 'ASHAB ' . $nombre;", o:['ASHAB $nombre','ASHAB Suave','ASHAB . Suave','Error'], a:1, e:'El punto une textos.'},
+ {q:'¿Qué vale $mensaje al final?', c:"$mensaje = 'Hola';\n$yo = ['nombre' => 'Ana'];\nif ($yo) $mensaje .= ' Soy ' . $yo['nombre'];", o:['Hola','Soy Ana','Hola Soy Ana','Error'], a:2, e:'.= agrega al final. $yo no está vacío, así que es verdadero.'},
+ {q:'¿Qué devuelve pesos(7500)?', o:['$ 7500','$ 7.500','$ 7,500.00','7.500 $'], a:1, e:"number_format(7500, 0, ',', '.') → 7.500, con '$ ' adelante."},
+ {q:'$_POST[\'email\'] ?? \'\' significa…', o:['Compara con vacío','Si existe $_POST[\'email\'] lo usa; si no, usa \'\'','Borra el email','Lo convierte en texto'], a:1, e:'?? es el operador de fusión de null.'},
+ {q:"¿Qué da '5' === 5?", o:['true','false','5','Error'], a:1, e:'=== compara valor y tipo: texto contra número da false. Con == daría true.'},
+ {q:'¿Cuántas tarjetas genera este foreach si la base tiene 4 yerbas activas?', c:"<?php foreach ($productos as $p): ?>\n  <article class=\"tarjeta\"> … </article>\n<?php endforeach; ?>", o:['1','4','0','Depende del CSS'], a:1, e:'Una vuelta por cada fila de $productos.'},
+ {q:"¿Qué devuelve (int)'12 cajas'?", o:["'12 cajas'",'12','0','Error'], a:1, e:'(int) toma los números del principio. Por eso convertimos el stock que llega del formulario.'},
+ {q:"¿Qué devuelve whatsapp() sin parámetros?", o:['Error: falta el texto','https://wa.me/5491133486017','https://wa.me/5491133486017?text=','Nada'], a:1, e:"$texto vale '' por defecto y el if no agrega ?text=."},
+ {q:'Diferencia entre require e include:', o:['Ninguna','require corta con error fatal si falta el archivo; include sólo avisa y sigue','include es más seguro','require es para CSS'], a:1, e:'Usamos require porque sin config.php o conexion.php la página no puede funcionar.'},
+ {t:1, q:'Completá la forma corta de echo: <?___ $p[\'nombre\'] ?>', a:['=','= '], e:'<?= algo ?> es lo mismo que <?php echo algo; ?>.'}
+],
+formularios: [
+ {q:'¿Para qué sirve $_SERVER[\'REQUEST_METHOD\'] === \'POST\'?', o:['Para conectar MySQL','Para saber si se envió el formulario o sólo se abrió la página','Para redirigir','Para leer la cookie'], a:1, e:'Si es GET, mostramos el formulario vacío; si es POST, lo procesamos.'},
+ {q:'Email «pepe@almacen», contraseña «mate1», confirmar «mate1». ¿Qué error muestra registro.php?', o:['Completá todos los campos.','El email no es válido.','La contraseña debe tener al menos 6 caracteres.','Las contraseñas no coinciden.'], a:1, e:'filter_var rechaza pepe@almacen (sin dominio con punto). Es el primer elseif que falla, así que los siguientes ni se revisan.'},
+ {q:'¿Por qué va exit; después de header(\'Location: …\')?', o:['Para cerrar MySQL','Porque si no PHP sigue ejecutando el resto del archivo','Es obligatorio en PHP 8','Para borrar la sesión'], a:1, e:'header sólo agrega una instrucción a la respuesta; exit corta la ejecución.'},
+ {q:'¿Qué significa el código 23000 en el catch del registro?', o:['MySQL apagado','Se repitió un valor UNIQUE: el email ya existe','Contraseña corta','Tabla inexistente'], a:1, e:'Violación de restricción de integridad: la columna email es UNIQUE.'},
+ {q:'¿Por qué no aplicamos trim() a la contraseña?', o:['Se olvidó','Un espacio puede ser parte de la contraseña','trim no funciona con contraseñas','Para que sea más rápido'], a:1, e:'Si alguien eligió una clave con espacios, hay que respetarla.'},
+ {t:1, q:'Completá: después de registrarse, redirige a login.php?registrado=1. En login.php se pregunta con ______($_GET[\'registrado\'])', a:['isset'], e:'isset devuelve true si la variable existe.'}
+],
+sesiones: [
+ {q:'¿Dónde se guardan los datos de $_SESSION?', o:['En la cookie del navegador','En el servidor; el navegador sólo tiene el código de sesión','En MySQL','En el CSS'], a:1, e:'Por eso el cliente no puede cambiarse el rol.'},
+ {q:'¿Qué función se llama al principio de config.php para usar sesiones?', o:['session_destroy()','session_start()','session_regenerate_id()','start_session()'], a:1, e:'session_start() tiene que ir antes de leer o escribir $_SESSION.'},
+ {q:'¿Se puede desencriptar un hash de password_hash?', o:['Sí, con password_decrypt','No: es de un solo sentido; se compara con password_verify','Sí, desde phpMyAdmin','Sólo el admin'], a:1, e:'password_verify recalcula con la misma sal y compara.'},
+ {q:'¿Por qué el login muestra el mismo mensaje si falla el email o la contraseña?', o:['Para ahorrar código','Para no revelar qué emails están registrados','Porque PDO no distingue','Es un error'], a:1, e:'Evita la enumeración de usuarios.'},
+ {q:'¿Para qué sirve session_regenerate_id(true) al ingresar?', o:['Cierra la sesión','Cambia el código de sesión y borra el viejo (evita fijación de sesión)','Genera la contraseña','Crea el usuario'], a:1, e:'Un código de sesión que alguien conocía antes del login deja de servir.'},
+ {q:'Dos usuarios eligen la misma contraseña. ¿Sus hashes son iguales?', o:['Sí','No, porque bcrypt agrega una sal al azar','Sólo si son admin','Depende de MySQL'], a:1, e:'La sal hace que cada hash sea distinto.'},
+ {q:'¿Qué hace salir.php?', c:"$_SESSION = [];\nsession_destroy();\nheader('Location: index.php');\nexit;", o:['Borra el usuario de MySQL','Vacía y destruye la sesión, y vuelve al inicio','Cierra XAMPP','Cambia la contraseña'], a:1, e:'La cuenta sigue en la base; sólo termina la sesión.'}
+],
+sql: [
+ {q:'¿Qué devuelve SELECT * FROM productos WHERE stock > 25?', o:['Las 4 yerbas','Tradicional, Suave y Serrana','Sólo Premium','Ninguna'], a:1, e:'Stocks: 50, 40, 30, 20. Premium (20) queda afuera.'},
+ {q:'¿Por qué los precios son DECIMAL(10,2) y no FLOAT?', o:['Ocupan menos','DECIMAL es exacto; FLOAT redondea con errores','FLOAT no existe en MySQL','Por las tildes'], a:1, e:'Para dinero siempre tipos exactos.'},
+ {q:'¿Qué pasa con UPDATE productos SET stock = 0 (sin WHERE)?', o:['Error','Cambia sólo la primera yerba','Deja sin stock a todas las yerbas','No hace nada'], a:2, e:'Sin WHERE afecta todas las filas. Por eso siempre WHERE id = ?.'},
+ {q:'¿Qué hace AUTO_INCREMENT en id?', o:['Suma 1 al stock','MySQL asigna 1, 2, 3… solo al insertar','Ordena la tabla','Borra duplicados'], a:1, e:'Por eso en el INSERT no mandamos el id.'},
+ {q:'¿Qué restricción impide dos cuentas con el mismo email?', o:['NOT NULL','PRIMARY KEY en id','UNIQUE en email','DEFAULT'], a:2, e:'email VARCHAR(150) NOT NULL UNIQUE.'},
+ {q:'rol ENUM(\'cliente\',\'admin\'), ¿qué pasa si intento guardar \'jefe\'?', o:['Lo guarda','No es un valor permitido: MySQL lo rechaza o lo deja vacío','Lo convierte en admin','Lo convierte en cliente'], a:1, e:'ENUM sólo acepta la lista definida (con modo estricto, da error).'},
+ {q:'¿Qué significa la R de CRUD y qué sentencia es?', o:['Remove · DELETE','Read · SELECT','Replace · UPDATE','Run · EXECUTE'], a:1, e:'Create INSERT, Read SELECT, Update UPDATE, Delete DELETE.'},
+ {t:1, q:'Completá: para ordenar los productos por id se agrega ______ BY id', a:['order'], e:'ORDER BY id (y DESC para al revés).'},
+ {q:'¿Para qué está DROP TABLE IF EXISTS en database.sql?', o:['Para borrar la base de la escuela','Para que si importás dos veces no se dupliquen las yerbas','Para crear los usuarios','Para hacer backup'], a:1, e:'Borra la tabla vieja (si existe) antes de crearla de nuevo.'}
+],
+pdo: [
+ {q:'¿Qué es PDO?', o:['Un tipo de base de datos','La herramienta de PHP para conectarse a bases de datos','Un framework de CSS','Un servidor web'], a:1, e:'PHP Data Objects. Funciona con MySQL y otros motores.'},
+ {q:'¿Cuándo usamos prepare + execute en lugar de query?', o:['Nunca','Cuando la consulta lleva datos que escribió un usuario','Sólo para SELECT','Cuando la tabla es grande'], a:1, e:'Con datos del usuario siempre consultas preparadas.'},
+ {q:'¿Qué devuelve $consulta->fetch() si el email no existe?', o:['null','false','Un array vacío','Error'], a:1, e:'fetch() devuelve false si no hay fila. Por eso preguntamos !$usuario.'},
+ {q:'¿Qué hace PDO::FETCH_ASSOC?', o:['Ordena las filas','Devuelve filas como arrays con nombres de columna','Conecta más rápido','Encripta'], a:1, e:"Así escribimos $p['nombre'] en vez de $p[1]."},
+ {q:'¿Por qué el ataque \' OR \'1\'=\'1 no funciona en ASHAB?', o:['Porque MySQL no entiende OR','Porque con ? el texto viaja aparte y se trata como dato, no como SQL','Porque el navegador lo bloquea','Porque el email tiene que tener @'], a:1, e:'La consulta preparada separa la orden de los datos.'},
+ {q:'¿Qué hace ERRMODE_EXCEPTION?', o:['Oculta los errores','Hace que los errores de SQL lancen excepciones que se pueden atrapar','Repite la consulta','Cierra la conexión'], a:1, e:'Gracias a eso detectamos el 23000 con catch.'},
+ {t:1, q:'Completá: en el DSN, charset=______ para que se guarden bien tildes y ñ', a:['utf8mb4'], e:'mysql:host=localhost;dbname=ashab;charset=utf8mb4'}
+],
+admin: [
+ {q:'¿Qué protege realmente admin.php de un cliente común?', o:['Que el enlace no aparece en el menú','El if (!es_admin()) al principio que redirige al login','El CSS','La contraseña de MySQL'], a:1, e:'Esconder el enlace no alcanza: la protección está en el servidor.'},
+ {q:'Si en el panel destildo «Visible», ¿qué llega en $_POST[\'activo\']?', o:["'0'","'off'",'Nada: un checkbox destildado no se envía','false'], a:2, e:'Por eso: isset($_POST[\'activo\']) ? 1 : 0.'},
+ {q:'¿Cómo sabe PHP si tocaste Guardar o Borrar?', o:['Por el id del form','Los botones tienen name="accion" con value distinto','Por JavaScript','Por la posición del mouse'], a:1, e:"El botón tocado manda su value: $_POST['accion']."},
+ {q:'¿Cómo se vuelve alguien administrador?', o:['Con un botón del panel','Registrándose con el email igual a ADMIN_EMAIL','Cambiando la cookie','Pagando'], a:1, e:"registro.php: $rol = strtolower($email) === ADMIN_EMAIL ? 'admin' : 'cliente';"},
+ {q:'¿Qué evita $id !== (int)usuario_actual()[\'id\']?', o:['Borrar yerbas','Que el admin se borre a sí mismo','Que entren clientes','Duplicar usuarios'], a:1, e:'Si se borra, se quedaría sin acceso al panel.'},
+ {q:'¿Qué consulta SQL corre al tocar «Agregar yerba»?', o:['SELECT','INSERT','UPDATE','DELETE'], a:1, e:'INSERT INTO productos (…) VALUES (?, ?, ?, ?, ?, ?, ?)'}
+],
+seguridad: [
+ {q:'Alguien se registra con nombre <script>alert(1)<\/script>. ¿Qué lo frena cuando se muestra?', o:['password_hash','h() / htmlspecialchars','session_start','UNIQUE'], a:1, e:'h() convierte < en &lt;: se ve como texto y no se ejecuta.'},
+ {q:'¿Qué es XSS?', o:['Inyectar SQL','Inyectar HTML/JavaScript que corre en el navegador de otros','Robar la sesión con wifi','Un tipo de CSS'], a:1, e:'Cross-Site Scripting.'},
+ {q:'¿Qué protección corresponde a cada archivo? «session_regenerate_id» está en…', o:['registro.php','login.php','admin.php','salir.php'], a:1, e:'Al iniciar sesión.'},
+ {q:'¿Cuál de estas es una mejora para cuando ASHAB salga a internet?', o:['Sacar password_hash','Usar HTTPS y token CSRF en el panel','Guardar contraseñas en texto','Sacar el WHERE'], a:1, e:'HTTPS cifra la conexión; CSRF evita que otra página envíe formularios en nombre del admin.'},
+ {q:'¿Qué hace htmlspecialchars con & < > " \'?', o:['Los borra','Los convierte en entidades (&amp; &lt; &gt; &quot; &#039;)','Los pasa a mayúscula','Nada'], a:1, e:'ENT_QUOTES hace que también convierta las comillas simples.'}
+],
+archivos: [
+ {q:'¿Dónde está la función es_admin()?', o:['admin.php','inc/config.php','inc/conexion.php','login.php'], a:1, e:'Todas las funciones comunes están en config.php.'},
+ {q:'¿Por qué el header(\'Location\') va antes de require \'inc/cabecera.php\'?', o:['Por prolijidad','Porque una vez que se mandó HTML ya no se pueden enviar cabeceras','Porque cabecera.php lo borra','No importa el orden'], a:1, e:'Las cabeceras HTTP viajan antes del contenido. Si ya salió HTML, PHP da «headers already sent».'},
+ {q:'¿En qué archivo está la conexión a MySQL?', o:['database.sql','inc/conexion.php','inc/config.php','index.php'], a:1, e:'$db = new PDO(...) en inc/conexion.php.'},
+ {q:'¿Qué archivo se importa en phpMyAdmin?', o:['database.sql','config.php','estilos.css','admin.php'], a:0, e:'Crea la base ashab, las tablas y los datos de ejemplo.'}
+],
+berasoft: [
+ {q:'¿Por qué Berasoft no usa MySQL?', o:['Porque no sabíamos','Tiene datos fijos y una sola cuenta: alcanzan constantes','Porque XAMPP no lo permite','Porque es más lento'], a:1, e:'La herramienta justa para cada caso.'},
+ {q:'¿Qué guarda Berasoft en la sesión al ingresar?', o:['Todo el usuario','$_SESSION[\'admin\'] = true','El hash','La contraseña'], a:1, e:'logueado() pregunta !empty($_SESSION[\'admin\']).'},
+ {q:'¿Qué hace foreach (SERVICIOS as $nombre => [$detalle, $precio])?', o:['Error de sintaxis','Recorre el array y separa cada valor en dos variables','Ordena los servicios','Cuenta los servicios'], a:1, e:'Desestructuración: el array [descripción, precio] se reparte en $detalle y $precio.'},
+ {q:'¿Para qué sirve session_status() === PHP_SESSION_NONE?', o:['Cierra la sesión','Abre la sesión sólo si todavía no estaba abierta','Revisa la contraseña','Cuenta usuarios'], a:1, e:'Evita el aviso de abrir la sesión dos veces.'}
+]
+};
+// Examen: 20 preguntas nuevas
+Q.examen = [
+ {q:'¿Qué lenguaje decide si mostrar «Sin stock por ahora»?', o:['HTML','CSS','PHP','SQL'], a:2, e:"<?php if ($p['stock'] > 0): ?> … <?php else: ?> Sin stock por ahora"},
+ {q:'¿Qué consulta trae el catálogo?', o:['SELECT * FROM productos','SELECT * FROM productos WHERE activo = 1 ORDER BY id','SELECT nombre FROM usuarios','UPDATE productos SET activo = 1'], a:1, e:'Sólo las visibles, ordenadas por id.'},
+ {q:'¿Qué muestra?', c:"echo pesos(9800) . ' / ' . pesos(5900.5);", o:['$ 9.800 / $ 5.900','$ 9.800 / $ 5.901','$ 9800 / $ 5900.5','Error'], a:1, e:'number_format con 0 decimales redondea: 5900,5 → 5.901.'},
+ {q:'¿Qué tiene que tener un input para llegar a PHP?', o:['id','name','class','placeholder'], a:1, e:'Sin name no viaja.'},
+ {q:'Un cliente con sesión toca «Pedir por WhatsApp» en Suave. ¿Qué agrega el mensaje?', o:['Nada','Soy nombre (email).','Su contraseña','Su id'], a:1, e:"if ($yo) $mensaje .= ' Soy ' . $yo['nombre'] . ' (' . $yo['email'] . ').';"},
+ {q:'¿Qué hace rawurlencode en whatsapp()?', o:['Encripta el mensaje','Convierte espacios, tildes y signos en %XX para que la dirección sea válida','Acorta el link','Valida el número'], a:1, e:'«Hola ASHAB» → Hola%20ASHAB.'},
+ {q:'¿Qué guarda la columna contrasena?', o:['La contraseña tal cual','El hash bcrypt','La contraseña al revés','Nada'], a:1, e:'password_hash(…, PASSWORD_DEFAULT).'},
+ {q:'¿Qué hay en $_SESSION[\'usuario\'] tras el login en ASHAB?', o:['id, nombre, email y rol','La contraseña','Todo el catálogo','Sólo true'], a:0, e:'Nunca guardamos la contraseña ni el hash en la sesión.'},
+ {q:'¿Qué operador une textos en PHP?', o:['+','&','.','~'], a:2, e:"'Hola ' . $nombre"},
+ {q:'¿Qué selector CSS apunta a class="boton chico"?', o:['#boton','.boton.chico','boton chico','*boton'], a:1, e:'Dos clases juntas sin espacio = el elemento que tiene las dos.'},
+ {q:'¿Qué consulta corre al tocar Guardar en una yerba?', o:['INSERT','UPDATE … WHERE id = ?','DELETE','SELECT'], a:1, e:'UPDATE productos SET … WHERE id = ?'},
+ {q:'¿Qué excepción atrapa el registro?', o:['Exception general','PDOException','MySQLError','HttpError'], a:1, e:'catch (PDOException $e) y se mira $e->getCode().'},
+ {q:'En la base, ¿qué tipo tiene stock?', o:['VARCHAR','INT NOT NULL DEFAULT 0','DECIMAL','ENUM'], a:1, e:'Cantidad entera de cajas.'},
+ {q:'¿Dónde se llama session_start() en ASHAB?', o:['En cada página a mano','En inc/config.php, que todas incluyen','En login.php solamente','En la base'], a:1, e:'Una sola vez, en la primera línea útil de config.php.'},
+ {q:'¿Qué es un hash?', o:['Una contraseña encriptada que se puede desencriptar','Un resultado de un solo sentido que no se puede revertir','Una tabla de MySQL','Un tipo de cookie'], a:1, e:'Se compara, no se revierte.'},
+ {q:'¿Qué pasa si escribís admin.php sin ser admin?', o:['Entrás igual','Te redirige a login.php','Error 500','Se borra la base'], a:1, e:"if (!es_admin()) { header('Location: login.php'); exit; }"},
+ {q:'¿Qué hace este ternario?', c:"<a class=\"<?= $nombre === $activa ? 'activa' : '' ?>\">", o:['Siempre pone activa','Pone la clase activa sólo en el enlace de la página actual','Oculta el enlace','Error'], a:1, e:'Así se marca en el menú dónde estás.'},
+ {q:'Si importás database.sql dos veces, ¿se duplican las yerbas?', o:['Sí','No, por DROP TABLE IF EXISTS','Sí, salvo Premium','Da error'], a:1, e:'Primero borra la tabla vieja.'},
+ {q:'¿Qué parte del proyecto hace que el sitio se vea bien en el celular?', o:['PHP','@media (max-width: 860px) en el CSS','MySQL','La sesión'], a:1, e:'Más la grilla con auto-fit.'},
+ {t:1, q:'Completá: la función que compara una contraseña escrita con su hash es password_______', a:['verify'], e:'password_verify($contrasena, $usuario[\'contrasena\'])'}
+];
+
+const DEF = [
+ ['¿Qué hace tu proyecto?','Berasoft es la consultora (mi empresa). ASHAB es nuestro cliente, una marca de yerba mate. Le hicimos un sitio con catálogo leído de MySQL, precios al público y por mayor, stock, cuentas de clientes y pedidos por WhatsApp con el mensaje ya escrito. El dueño tiene un panel para cambiar precios, stock y yerbas.'],
+ ['¿Qué tecnologías usaste y por qué?','HTML para la estructura, CSS para el diseño, PHP 8 para la lógica y MySQL para los datos, todo con XAMPP. Sin frameworks: son las tecnologías que vimos, corren en cualquier hosting barato y puedo explicar cada línea.'],
+ ['¿Qué pasa cuando abro productos.php?','Apache recibe el pedido y se lo pasa a PHP. PHP incluye config.php (sesión y funciones) y conexion.php (PDO), hace SELECT * FROM productos WHERE activo = 1, recorre las filas con foreach y arma una tarjeta por yerba. Al navegador sólo le llega HTML.'],
+ ['¿Cómo se conecta PHP con la base?','Con PDO en inc/conexion.php: new PDO con el DSN mysql:host=localhost;dbname=ashab;charset=utf8mb4, usuario root sin contraseña (XAMPP). Activo el modo excepción y FETCH_ASSOC. Si falla, devuelvo error 500 con un aviso de qué revisar.'],
+ ['¿Cómo funciona el registro?','registro.php valida en orden: campos completos, email válido con filter_var, contraseña de 6 o más y que coincidan. Si el email es el del dueño, el rol es admin; si no, cliente. Hace un INSERT preparado guardando password_hash de la contraseña. Si el email ya existe, MySQL da error 23000 por el UNIQUE y muestro «Ya existe una cuenta con ese email».'],
+ ['¿Cómo funciona el login?','Busco al usuario por email con una consulta preparada. Si no existe o password_verify da falso, muestro el mismo mensaje para no revelar qué emails hay. Si está bien, regenero el id de sesión, guardo id, nombre, email y rol en $_SESSION y redirijo: el admin al panel, el cliente a productos.'],
+ ['¿Dónde se guardan las contraseñas?','En la tabla usuarios, columna contrasena, pero como hash bcrypt de password_hash. No se pueden leer ni desencriptar; para ingresar se compara con password_verify.'],
+ ['¿Qué es una sesión?','La forma de recordar al usuario entre páginas. session_start() crea una cookie con un código; los datos quedan en el servidor, en $_SESSION. Al salir, vacío el array y llamo a session_destroy().'],
+ ['¿Cómo evitás la inyección SQL?','Todas las consultas con datos del usuario son preparadas: el SQL lleva ? y los valores van aparte en execute. MySQL nunca los interpreta como órdenes.'],
+ ['¿Y el XSS?','Todo texto que viene de la base o del usuario se muestra con h(), que usa htmlspecialchars. Un <script> se ve como texto y no se ejecuta.'],
+ ['¿Cómo protegés el panel?','admin.php empieza con if (!es_admin()) que redirige al login. es_admin() mira el rol guardado en la sesión, que está en el servidor. Ocultar el enlace es sólo comodidad.'],
+ ['¿Qué puede hacer el dueño en el panel?','Cambiar nombre, descripción, presentación, los dos precios, el stock y si la yerba es visible (UPDATE); agregar yerbas (INSERT); borrarlas (DELETE); y ver y borrar usuarios, menos a sí mismo.'],
+ ['¿Por qué ocultar y no borrar?','Con activo = 0 la yerba no aparece en el catálogo pero sus datos quedan. Sirve para algo que vuelve en temporada.'],
+ ['¿Cómo se arma el mensaje de WhatsApp?','En productos.php armo el texto con el nombre y presentación de la yerba (y si hay sesión, nombre y email del cliente). La función whatsapp() lo codifica con rawurlencode y arma https://wa.me/número?text=mensaje.'],
+ ['¿Por qué precios en DECIMAL?','Porque es exacto. FLOAT guarda aproximaciones y con plata no puede haber diferencias de centavos.'],
+ ['¿Qué pasa si apago MySQL en la demo?','Entra el catch de conexion.php: responde 500 con «No se pudo conectar con la base de datos. Revisá que MySQL esté encendido en XAMPP…». No se rompe ni muestra datos internos.'],
+ ['¿Cómo es responsive sin Bootstrap?','Con CSS propio: grilla con repeat(auto-fit, minmax()) y una @media de 860px que pasa todo a una columna y cambia el menú por el ☰, hecho con un checkbox y :checked, sin JavaScript.'],
+ ['¿Por qué Berasoft no tiene base de datos?','Porque sus datos son fijos y hay una sola cuenta, la del socio. La guardo como constante con su hash y comparo con password_verify. ASHAB sí la necesita porque precios, stock y usuarios cambian.'],
+ ['¿Qué le mejorarías?','Para publicarlo: HTTPS, contraseña para root de MySQL, token CSRF en los formularios del panel, límite de intentos de login y recuperación de contraseña por email. También subir fotos de cada yerba desde el panel.'],
+ ['¿Cuántas líneas tiene y cómo calculaste el presupuesto?','ASHAB tiene unas 467 líneas entre PHP, SQL y CSS propio del sistema. Con COCOMO básico (2,4 × KLOC^1,05) da 164 horas: 97 de frontend, 56 de backend y 11 de base de datos, a USD 10 la hora, más 20 % de margen: USD 2.050, $3.075.000 con el dólar a $1.500.']
+];
+
+const GL = [
+ ['Servidor web','Programa que recibe pedidos y devuelve páginas. En XAMPP es Apache.'],
+ ['XAMPP','Paquete con Apache, MySQL/MariaDB, PHP y phpMyAdmin para trabajar en la propia computadora.'],
+ ['HTTP · GET · POST','El protocolo de la web. GET pide una página; POST manda datos de un formulario.'],
+ ['Etiqueta','Marca de HTML como <h1> o <form>. Puede tener atributos.'],
+ ['Selector','La parte de una regla CSS que dice a qué se aplica: p, .clase, #id.'],
+ ['Media query','Regla @media que aplica estilos según el ancho de la pantalla.'],
+ ['Variable','Nombre que guarda un valor. En PHP empieza con $.'],
+ ['Constante','Valor fijo con nombre, sin $: const WHATSAPP.'],
+ ['Array asociativo','Array con claves de texto: [\'nombre\' => \'Ana\'].'],
+ ['Función','Bloque de código con nombre que recibe parámetros y devuelve un valor.'],
+ ['Superglobal','Variables que PHP llena solo: $_POST, $_GET, $_SESSION, $_SERVER.'],
+ ['Sesión','Datos del usuario guardados en el servidor entre página y página.'],
+ ['Cookie','Dato chico que guarda el navegador. La de sesión es PHPSESSID.'],
+ ['Hash','Resultado de un solo sentido. password_hash usa bcrypt con sal.'],
+ ['Sal','Valor al azar que se mezcla con la contraseña antes del hash.'],
+ ['Base de datos','Conjunto de tablas. La nuestra se llama ashab.'],
+ ['Tabla · fila · columna','Planilla · un registro · un dato con tipo fijo.'],
+ ['Clave primaria','Columna que identifica cada fila sin repetirse: id.'],
+ ['UNIQUE','Restricción que impide valores repetidos en una columna.'],
+ ['CRUD','Create, Read, Update, Delete: INSERT, SELECT, UPDATE, DELETE.'],
+ ['PDO','Clase de PHP para hablar con bases de datos.'],
+ ['DSN','Texto que indica motor, servidor, base y charset para conectar.'],
+ ['Consulta preparada','SQL con ? cuyos datos se mandan aparte. Evita la inyección SQL.'],
+ ['Excepción','Error que se puede atrapar con try/catch.'],
+ ['Inyección SQL','Ataque que mete SQL dentro de un dato para cambiar la consulta.'],
+ ['XSS','Ataque que mete HTML o JavaScript para que corra en el navegador de otros.'],
+ ['Rol','Tipo de usuario: cliente o admin. Define qué puede hacer.'],
+ ['Redirección','header(\'Location: …\'): el navegador va a otra página.'],
+ ['Responsive','Diseño que se adapta a celular, tablet y computadora.'],
+ ['phpMyAdmin','Página web de XAMPP para manejar MySQL sin comandos.']
+];
+
+// ---------- estado y puntaje ----------
+const KEY = 'ashab-estudio-v1';
+let st = {};
+try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { st = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+let total = 0;
+Object.values(Q).forEach(l => total += l.length);
+document.getElementById('totq').textContent = total;
+
+function score() {
+  const ok = Object.values(st).filter(v => v === 1).length;
+  document.getElementById('score').textContent = ok + ' / ' + total + ' bien';
+  document.getElementById('meterbar').style.width = (100 * ok / total) + '%';
+  document.querySelectorAll('.quiz').forEach(z => {
+    const k = z.dataset.q, n = Q[k].length;
+    const okk = Q[k].filter((_, i) => st[k + i] === 1).length;
+    const done = Q[k].filter((_, i) => st[k + i] !== undefined).length;
+    const s = z.querySelector('h4 span'); if (s) s.textContent = done ? okk + ' de ' + n + ' bien · ' + done + ' respondidas' : n + ' preguntas';
+  });
+}
+
+function hl(el) { try { if (window.Prism) Prism.highlightElement(el); } catch (e) {} }
+
+function fb(box, good, e) {
+  box.className = 'fb ' + (good ? 'ok' : 'bad');
+  box.innerHTML = (good ? 'Correcto.' : 'No es esa.') + '<span>' + esc(e) + '</span>';
+  box.hidden = false;
+}
+
+function renderQuiz(z) {
+  const k = z.dataset.q, list = Q[k];
+  const title = k === 'examen' ? 'Examen' : 'Ponete a prueba';
+  z.innerHTML = '<h4>' + title + ' <span></span> <button class="alt" data-reset="' + k + '" style="min-height:32px;padding:4px 10px;font-size:13px">Volver a empezar</button></h4>' + list.map((it, i) => {
+    const code = it.c ? '<figure class="code"><pre><code class="language-' + (it.l || 'php') + '">' + esc(it.c) + '</code></pre></figure>' : '';
+    const body = it.t
+      ? '<div class="row"><label class="f" style="flex:1 1 220px">Tu respuesta<input type="text" id="in-' + k + i + '" autocomplete="off"></label><button data-chk="' + i + '">Corregir</button></div>'
+      : '<div class="opts">' + it.o.map((o, j) => '<button data-i="' + i + '" data-j="' + j + '">' + esc(o) + '</button>').join('') + '</div>';
+    return '<div class="q" id="q-' + k + i + '"><div class="t">' + (i + 1) + '. ' + esc(it.q) + '</div>' + code + body + '<div class="fb" hidden></div></div>';
+  }).join('');
+  z.querySelectorAll('pre code').forEach(hl);
+  list.forEach((it, i) => {
+    const q = z.querySelector('#q-' + k + i), box = q.querySelector('.fb');
+    const prev = st[k + i];
+    if (prev === undefined) return;
+    if (it.t) { fb(box, prev === 1, it.e); }
+    else {
+      const bs = q.querySelectorAll('.opts button');
+      bs.forEach(b => b.disabled = true);
+      bs[it.a].classList.add('ok');
+      fb(box, prev === 1, it.e);
+    }
+  });
+  z.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.reset) { list.forEach((_, i) => delete st[k + i]); save(); renderQuiz(z); score(); return; }
+    if (b.dataset.chk !== undefined) {
+      const i = +b.dataset.chk, it = list[i], inp = z.querySelector('#in-' + k + i);
+      const v = inp.value.trim().toLowerCase().replace(/^<|>$/g, '');
+      const good = it.a.some(a => a.toLowerCase() === v);
+      st[k + i] = good ? 1 : 0; save();
+      fb(z.querySelector('#q-' + k + i + ' .fb'), good, (good ? '' : 'Respuesta: ' + it.a[0] + '. ') + it.e); score(); return;
+    }
+    if (b.dataset.j !== undefined) {
+      const i = +b.dataset.i, j = +b.dataset.j, it = list[i];
+      const bs = z.querySelectorAll('#q-' + k + i + ' .opts button');
+      bs.forEach(x => x.disabled = true);
+      bs[it.a].classList.add('ok');
+      if (j !== it.a) b.classList.add('bad');
+      st[k + i] = j === it.a ? 1 : 0; save();
+      fb(z.querySelector('#q-' + k + i + ' .fb'), j === it.a, it.e); score();
+    }
+  });
+}
+document.querySelectorAll('.quiz').forEach(renderQuiz);
+document.querySelectorAll('main pre code').forEach(hl);
+score();
+const ra = document.getElementById('resetall');
+let armed = false;
+ra.addEventListener('click', () => {
+  if (!armed) { armed = true; ra.textContent = '¿Seguro? tocá otra vez'; setTimeout(() => { armed = false; ra.textContent = 'Reiniciar'; }, 3000); return; }
+  st = {}; save(); armed = false; ra.textContent = 'Reiniciar';
+  document.querySelectorAll('.quiz').forEach(z => { const n = z.cloneNode(false); z.replaceWith(n); renderQuiz(n); });
+  score();
+});
+
+// ---------- defensa y glosario ----------
+document.getElementById('dq').innerHTML = DEF.map(([p, r], i) => '<details class="dq"><summary>' + (i + 1) + '. ' + esc(p) + '</summary><div><p>' + esc(r) + '</p></div></details>').join('');
+document.getElementById('gl').innerHTML = GL.map(([t, d]) => '<div><dt>' + esc(t) + '</dt><dd>' + esc(d) + '</dd></div>').join('');
+
+// ---------- laboratorios ----------
+const $ = id => document.getElementById(id);
+const h = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+const pesos = n => { n = Math.round(parseFloat(n) || 0); const neg = n < 0; return '$ ' + (neg ? '-' : '') + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+const raw = s => encodeURIComponent(s).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+const wa = t => 'https://wa.me/5491133486017' + (t !== '' ? '?text=' + raw(t) : '');
+const span = (c, t) => '<span class="' + c + '">' + esc(t) + '</span>';
+
+function labH() {
+  const v = $('lab-h').value;
+  $('out-h').innerHTML = span('k', 'h(') + esc(JSON.stringify(v)) + span('k', ')') + '\n→ ' + span('g', h(v)) + '\n\nEn la página se ve como texto: ' + esc(v);
+}
+function labP() {
+  const v = $('lab-p').value;
+  $('out-p').innerHTML = span('k', 'pesos(' + v + ')') + ' → ' + span('g', pesos(v)) + '\nnumber_format((float)$numero, 0, \',\', \'.\'): 0 decimales, coma decimal, punto de miles.';
+}
+function labW() {
+  const y = $('lab-w').value;
+  let m = 'Hola ASHAB, quiero pedir ' + y + '.';
+  if ($('lab-ws').checked) m += ' Soy Almacén Demo (demo@ashab.com).';
+  $('out-w').innerHTML = span('k', '$mensaje') + ' = ' + esc(JSON.stringify(m)) + '\n' + span('k', 'whatsapp($mensaje)') + ' →\n' + span('g', wa(m));
+}
+['lab-h', 'lab-p', 'lab-w', 'lab-ws'].forEach(id => $(id).addEventListener('input', () => { labH(); labP(); labW(); }));
+labH(); labP(); labW();
+
+$('gridw').addEventListener('input', e => { $('gridbox').style.width = e.target.value + '%'; $('gw').textContent = e.target.value + '%'; });
+
+// registro
+const emailOk = e => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+function labR() {
+  const n = $('r-n').value.trim(), e = $('r-e').value.trim(), c = $('r-c').value, k = $('r-k').value;
+  const L = [];
+  const step = (cond, txt) => L.push((cond ? span('r', '✗ ') : span('g', '✓ ')) + txt);
+  let err = '';
+  if (n === '' || e === '' || c === '') { err = 'Completá todos los campos.'; step(true, "if ($nombre === '' || $email === '' || $contrasena === '')"); }
+  else {
+    step(false, 'campos completos');
+    if (!emailOk(e)) { err = 'El email no es válido.'; step(true, 'elseif (!filter_var($email, FILTER_VALIDATE_EMAIL))'); }
+    else {
+      step(false, 'filter_var: email válido');
+      if (c.length < 6) { err = 'La contraseña debe tener al menos 6 caracteres.'; step(true, 'elseif (strlen($contrasena) < 6)  → tiene ' + c.length); }
+      else {
+        step(false, 'strlen = ' + c.length + ' (6 o más)');
+        if (c !== k) { err = 'Las contraseñas no coinciden.'; step(true, 'elseif ($contrasena !== $confirmar)'); }
+        else step(false, 'coinciden');
+      }
+    }
+  }
+  let out = L.join('\n') + '\n\n';
+  if (err) out += span('r', '$error = ' + JSON.stringify(err)) + '\nSe vuelve a mostrar el formulario con el nombre y el email ya escritos.';
+  else {
+    const rol = e.toLowerCase() === 'dueno@ejemplo.com' ? 'admin' : 'cliente';
+    out += span('k', 'INSERT INTO usuarios') + ' (nombre, email, contrasena, rol, fecha_registro)\nVALUES (' + esc(JSON.stringify(n)) + ', ' + esc(JSON.stringify(e)) + ', "$2y$10$…hash…", "' + rol + '", NOW())\n' + span('g', "header('Location: login.php?registrado=1'); exit;");
+  }
+  $('out-r').innerHTML = out;
+}
+$('r-go').addEventListener('click', labR); labR();
+
+// login
+const USERS = [{id:1, nombre:'Almacén Demo', email:'demo@ashab.com', pass:'ashab123', rol:'cliente'}, {id:2, nombre:'Dueño ASHAB', email:'dueno@ejemplo.com', pass:'yerba2026', rol:'admin'}];
+let ses = null;
+function labL() {
+  const e = $('l-e').value.trim(), c = $('l-c').value;
+  const u = USERS.find(x => x.email === e);
+  let o = span('k', "SELECT id, nombre, email, contrasena, rol FROM usuarios WHERE email = ?") + '\nexecute([' + esc(JSON.stringify(e)) + '])\n';
+  o += 'fetch() → ' + (u ? span('g', 'fila de ' + u.nombre) : span('r', 'false (no existe)')) + '\n';
+  if (u) o += 'password_verify(' + esc(JSON.stringify(c)) + ', hash) → ' + (u.pass === c ? span('g', 'true') : span('r', 'false')) + '\n';
+  if (!u || u.pass !== c) { o += '\n' + span('r', '$error = "Email o contraseña incorrectos."') + '\n(el mismo mensaje en los dos casos)'; }
+  else {
+    ses = u;
+    o += '\nsession_regenerate_id(true) → código de sesión nuevo\n$_SESSION[\'usuario\'] = ' + esc(JSON.stringify({id:u.id, nombre:u.nombre, email:u.email, rol:u.rol})) + '\n' + span('g', "header('Location: " + (u.rol === 'admin' ? 'admin.php' : 'productos.php') + "')") + '\nEl menú ahora dice: Hola, ' + esc(u.nombre) + (u.rol === 'admin' ? ' · Administrar' : '') + ' · Salir';
+  }
+  $('out-l').innerHTML = o;
+}
+$('l-go').addEventListener('click', labL);
+$('l-out').addEventListener('click', () => { $('out-l').innerHTML = ses ? "$_SESSION = [];\nsession_destroy();\n" + span('g', "header('Location: index.php')") + '\nEl menú vuelve a decir: Ingresar' : 'No había sesión iniciada: usuario_actual() → null'; ses = null; });
+labL();
+
+// inyección
+function labI() {
+  const v = $('inj').value;
+  $('out-inj').innerHTML = span('r', 'MAL · pegando el texto con punto:') + "\n\"SELECT … FROM usuarios WHERE email = '\" . $email . \"'\"\n→ SELECT … WHERE email = '" + esc(v) + "'\n" + (/'/.test(v) ? span('r', 'La comilla cierra el texto y lo que sigue se lee como SQL. Con OR \'1\'=\'1 la condición es siempre verdadera.') : 'Con este texto no pasa nada, pero con una comilla cambiaría la consulta.') +
+    '\n\n' + span('g', 'BIEN · como está en login.php:') + "\nprepare('SELECT … FROM usuarios WHERE email = ?')\nexecute([" + esc(JSON.stringify(v)) + '])\n' + span('g', 'MySQL busca un email que sea literalmente ese texto. No encuentra nada y el login falla.');
+}
+$('inj').addEventListener('input', labI); labI();
+
+// SQL
+const BASE = [
+ {id:1, nombre:'ASHAB Tradicional', precio_publico:7500, precio_mayorista_kg:5200, stock:50, activo:1},
+ {id:2, nombre:'ASHAB Suave', precio_publico:8200, precio_mayorista_kg:5600, stock:40, activo:1},
+ {id:3, nombre:'ASHAB Serrana', precio_publico:8600, precio_mayorista_kg:5900, stock:30, activo:1},
+ {id:4, nombre:'ASHAB Premium', precio_publico:9800, precio_mayorista_kg:6800, stock:20, activo:1}
+];
+let T = BASE.map(r => ({...r})), nextId = 5;
+const COLS = ['id', 'nombre', 'precio_publico', 'precio_mayorista_kg', 'stock', 'activo'];
+const SQLS = [
+ ['SELECT * FROM productos', () => T],
+ ['SELECT * FROM productos WHERE activo = 1 ORDER BY id', () => T.filter(r => r.activo === 1).sort((a, b) => a.id - b.id)],
+ ['SELECT nombre, stock FROM productos WHERE stock > 25', () => T.filter(r => r.stock > 25).map(r => ({nombre:r.nombre, stock:r.stock}))],
+ ['SELECT nombre, precio_publico FROM productos ORDER BY precio_publico DESC', () => [...T].sort((a, b) => b.precio_publico - a.precio_publico).map(r => ({nombre:r.nombre, precio_publico:r.precio_publico}))],
+ ['SELECT COUNT(*) AS yerbas, SUM(stock) AS cajas FROM productos', () => [{yerbas:T.length, cajas:T.reduce((s, r) => s + r.stock, 0)}]],
+ ['UPDATE productos SET stock = 0 WHERE id = 2', () => { let n = 0; T.forEach(r => { if (r.id === 2) { r.stock = 0; n++; } }); return n + ' fila modificada. Suave ahora dice «Sin stock por ahora» en la página.'; }],
+ ['UPDATE productos SET activo = 0 WHERE id = 3', () => { let n = 0; T.forEach(r => { if (r.id === 3) { r.activo = 0; n++; } }); return n + ' fila modificada. Serrana queda oculta: el catálogo ya no la trae.'; }],
+ ['UPDATE productos SET precio_publico = precio_publico * 1.1', () => { T.forEach(r => r.precio_publico = Math.round(r.precio_publico * 1.1)); return T.length + ' filas modificadas. Sin WHERE: subió el 10 % en todas.'; }],
+ ["INSERT INTO productos (nombre, precio_publico, precio_mayorista_kg, stock) VALUES ('ASHAB Barbacuá', 9200, 6300, 15)", () => { T.push({id:nextId++, nombre:'ASHAB Barbacuá', precio_publico:9200, precio_mayorista_kg:6300, stock:15, activo:1}); return '1 fila insertada. MySQL le puso id ' + (nextId - 1) + ' solo (AUTO_INCREMENT) y activo = 1 por DEFAULT.'; }],
+ ['DELETE FROM productos WHERE id = 4', () => { const n = T.length; T = T.filter(r => r.id !== 4); return (n - T.length) + ' fila borrada.'; }]
+];
+function table(rows) {
+  if (!rows.length) return '<p>Sin resultados (0 filas).</p>';
+  const cols = Object.keys(rows[0]);
+  return '<table><tr>' + cols.map(c => '<th>' + esc(c) + '</th>').join('') + '</tr>' + rows.map(r => '<tr>' + cols.map(c => '<td>' + esc(r[c]) + '</td>').join('') + '</tr>').join('') + '</table>';
+}
+function runSql(i) {
+  const [s, f] = SQLS[i], r = f();
+  if (typeof r === 'string') { $('sqlmsg').innerHTML = span('k', s) + '\n' + span('g', r) + '\nAsí quedó la tabla:'; $('sqlres').innerHTML = table(T); }
+  else { $('sqlmsg').innerHTML = span('k', s) + '\n' + span('g', r.length + ' fila(s)'); $('sqlres').innerHTML = table(r); }
+}
+$('sqlbtns').innerHTML = SQLS.map((s, i) => '<button class="alt" data-s="' + i + '">' + esc(s[0]) + '</button>').join('') + '<button data-s="r">Restaurar la tabla</button>';
+$('sqlbtns').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.s === 'r') { T = BASE.map(r => ({...r})); nextId = 5; $('sqlmsg').innerHTML = span('g', 'Tabla restaurada como en database.sql.'); $('sqlres').innerHTML = table(T); return; }
+  runSql(+b.dataset.s);
+});
+runSql(1);
+
+// capítulo activo en la barra
+const chips = [...document.querySelectorAll('#chips a')];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { chips.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); const on = chips.find(a => a.classList.contains('on')); if (on) { const c = on.parentElement; c.scrollLeft = on.offsetLeft - c.clientWidth / 2 + on.offsetWidth / 2; } }
+}), {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section.cap').forEach(s => io.observe(s));
+}
+
+</script>
